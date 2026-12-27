@@ -14,6 +14,6 @@ I reviewed **11 hosted builds and one local Maya-L build**. The model issued 2,5
 - [Revision data](data/revisions.csv) — first and later turns for the 12 projects in the review.
 - [Session inventory](data/sessions.csv) — all 17 browser sessions, including the duplicate pair and three interrupted starts.
 - [Feedback](data/feedback.csv) and [tool incidents](data/incidents.csv) — what I asked to change and what failed, with project codes and event numbers.
-- [Figures](figures/) — selected browser captures, a closer look at water edges, the local village and a breakdown of tool calls.
+- [Figures](figures/) - selected browser captures, a closer look at water edges, the local village and a breakdown of tool calls.
 
 The data describes these builds in a shared workspace. It isn’t a controlled ranking of models. I left Blender out and kept the source logs, raw conversations and session identifiers private in this edition.

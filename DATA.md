@@ -35,7 +35,7 @@ I use `P01`–`P12` for the reviewed projects and `X01`–`X05` for excluded ses
 | images.csv | Image references, not unique bytes. Deduplicate by SHA-256. Source `tool` means a tool result rather than one of my attachments. |
 | figures.csv | Source image hashes for the three annotated sheets and two alternative cover crops. A capture can appear in multiple figures. |
 
-`briefs/` preserves exact UTF-8 objective text, including original whitespace. One file per unique goal. Match the file hash to `objective_sha256`. There are no follow-up requests in these files. Files in `figures/` have been resized and labelled, not generated as substitutes for results.
+`briefs/` preserves exact UTF-8 objective text, including original whitespace. One file per unique goal. Match the file hash to `objective_sha256`. There are no follow-up requests in these files. Files in `figures/` have been resized, labelled and framed, not generated as substitutes for results. The selected tool captures used to rebuild those sheets sit in `figures/src/`. `scripts/gen_figures.py` reads those captures, plus [revisions.csv](data/revisions.csv) and [sessions.csv](data/sessions.csv) for the chart.
 
 ## Reproducing selected findings
 
@@ -46,7 +46,7 @@ I added derived flags rather than sharing tool arguments or local paths. Filter 
 - `browser_output_image` is 1 when a `read_image` argument points into the Harness browser-output folder. Filter to empty errors and count distinct project codes. This is a narrow check, not a complete filesystem audit.
 - In `images.csv`, count `source=tool` for the whole session, then restrict to rows with `seq < goal_seq` from `sessions.csv` for the pre-goal count. Count references, not distinct hashes.
 - In `overlap.csv`, rank `same_distinct_lines` and `longest_filtered_block` separately. The largest pairs differ.
-- Both cover options come from the same 1280 × 800 P12 image at event 1111. The wide crop retains rows 32 through 543; the 16:9 alternative retains rows 32 through 751. The [chart](figures/turn-calls.png) is computed from [revisions.csv](data/revisions.csv), not a tool capture.
+- Both cover options come from the same 1280 × 800 P12 image at event 1111. The wide crop retains rows 32 through 543; the 16:9 alternative retains rows 32 through 751. Those crops are then framed on the charcoal-and-gold canvas in `figures/cover.jpg` and `figures/cover-16x9.jpg`. The [chart](figures/turn-calls.png) is computed from [revisions.csv](data/revisions.csv), not a tool capture. Rebuild the published figures with `python3 scripts/gen_figures.py`.
 
 ## Example: the water fix
 
