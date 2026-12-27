@@ -1,13 +1,19 @@
-# Hy4.1-flash-testing
+# HY4.1 Flash in DeepSeek Harness
 
-## Browser scene audit · 26 December 2026
+I asked HY4.1 Flash to build interactive 3D scenes in the browser. I wanted to see how much it caught on its own, what I still had to point out, and how it checked its fixes.
 
-**[Read the full report](REPORT.md)** · [Session ledger](data/sessions.csv) · [Goal prompts](briefs) · [Local Village views](figures/village.jpg) · [Data guide](DATA.md)
+**[Read my full technical review](REPORT.md)** · [Local Golden Hour Village](REPORT.md#golden-hour-village-on-local-maya-l) · [Project notes](REPORT.md#project-notes) · [Data guide](DATA.md)
 
-This review covers the `Hy4.1 flash (sanitised)` workspace in DeepSeek Harness. It excludes Blender, the original workspace and the later Office tests. The archive covers 17 sessions. The main analysis uses 11 hosted builds and one local Maya-L build. The duplicated Croft trial and interrupted starts remain available for accounting, not scoring.
+![The 12 browser scenes I reviewed](figures/scenes.jpg)
 
-![Selected scene captures from the 12 reviewed projects](figures/scenes.jpg)
+I reviewed **11 hosted builds and one local Maya-L build**. The model issued 2,542 tool calls. Of those, 680 came after the first turn. My follow-ups ranged from a change of design in an engine room to a person walking through a bridge. I’ve separated those requests from tool failures and from interruptions to the model server.
 
-**What the logs show:** the model kept iterating and could test its changes. It also missed visible problems at water edges, under roofs and along walking routes. Of 2,542 calls, 680 came after the first turn. Most structured errors came from browser tooling. Some user changes were new preferences rather than defects.
+## What’s here
 
-**Limits:** these are shared-workspace observations, not a blinded model comparison. The original compressed and decoded logs, private messages, raw tool output, reasoning and full attachment archive are not included. Project briefs are research inputs, not instructions to execute. See [the next test protocol](OFFICE.md) for the separate Word and PowerPoint phase.
+- [Project briefs](briefs/) — 13 distinct objectives, including Croft, which I accidentally submitted twice and excluded from the results.
+- [Revision data](data/revisions.csv) — first and later turns for the 12 projects in the review.
+- [Session inventory](data/sessions.csv) — all 17 browser sessions, including the duplicate pair and three interrupted starts.
+- [Feedback](data/feedback.csv) and [tool incidents](data/incidents.csv) — what I asked to change and what failed, with project codes and event numbers.
+- [Figures](figures/) — selected browser captures, a closer look at water edges, the local village and a breakdown of tool calls.
+
+The data describes these builds in a shared workspace. It isn’t a controlled ranking of models. I left Blender out and kept the source logs, raw conversations and session identifiers private in this edition.
