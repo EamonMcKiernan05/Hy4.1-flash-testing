@@ -1,3 +1,7 @@
 briefs/*.txt -text whitespace=-trailing-space
 *.csv text eol=lf
 *.md text eol=lf
+*.py text eol=lf
+*.path text eol=lf
+*.png binary
+*.jpg binary

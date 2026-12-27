@@ -1,24 +1,24 @@
-# HY4.1 Flash in DeepSeek Harness: what I found when I moved the camera
+# Hy4.1 flash in DeepSeek Harness: what I found when I moved the camera
 
-The sea around Clapwater Bastion looked convincing from above. From the side I could see straight through the gap between the waves and the seabed. HY4.1 Flash had built the surface of the sea and left out the sides. Its tools had already returned 17 images, and DeepSeek Harness had marked the goal complete.
+The sea around Clapwater Bastion looked fine from above. I dropped the camera to the side and I could see straight through the gap between the waves and the seabed. Hy4.1 flash had built the surface of the sea and left the sides out. Its tools had already returned 17 images, and DeepSeek Harness had marked the goal complete.
 
-That gap sums up what I found across **12 interactive browser scenes**. The model could build a detailed scene, open it in a browser and run quite specific checks. What it often missed was the question I actually needed the check to answer. Does the water join the land? Can a person walk across the bridge? Do the leaves stay inside the model when the wind picks up?
+That gap is the thing I kept running into across **12 interactive browser scenes**. The model could build a detailed scene, open it in a browser and run quite specific checks. What it often missed was the question I actually needed the check to answer. Does the water join the land? Can a person walk across the bridge? Do the leaves stay inside the model when the wind picks up?
 
-I got some really good results by talking through what looked wrong, pointing to the exact part of the scene and asking for another pass. I was particularly impressed with the [local build of Golden Hour Village](#golden-hour-village-on-local-maya-l). I also had to ask for changes on every project. Some were fixes. Others were changes I decided I wanted once I saw the result.
+I got some really good results by talking through what looked wrong, pointing at the exact part of the scene and asking for another pass. I was particularly happy with the [local build of Golden Hour Village](#golden-hour-village-on-local-maya-l). I still had to ask for changes on every project. Some of those were fixes. Others were changes I decided I wanted once I saw the result.
 
 ![Selected browser captures from the twelve projects, with project codes and event numbers](figures/scenes.jpg)
 
-*I chose one view per project from the images the tools returned. These are working views, not necessarily the last version of each file. The code and number under each picture identify its [source event](data/figures.csv).*
+*I chose one view per project from the images the tools returned. These are working views, not necessarily the last version of each file. The gold code and number under each picture identify its [source event](data/figures.csv).*
 
 [Method](#what-i-counted) · [Revisions](#how-much-work-came-after-the-first-build) · [Water](#why-the-water-kept-going-wrong) · [Local model](#golden-hour-village-on-local-maya-l) · [Tool errors](#where-the-tools-failed) · [Reuse](#what-the-model-reused) · [Tokens](#what-the-token-counts-mean) · [All 12 projects](#project-notes) · [Checks](#how-i-checked-the-records)
 
 ## What I counted
 
-I used a fresh DeepSeek Harness (DSH) workspace for this batch. “Sanitised” was my folder label, not a different version of HY4.1 Flash. I left out all eight Blender sessions. That left 17 browser sessions from 25 workspace entries. I matched the original `/goal` text across those 17 sessions and found 13 distinct briefs.
+I used a fresh DeepSeek Harness (DSH) workspace for this batch. “Sanitised” was my folder label, not a different version of Hy4.1 flash. I left out all eight Blender sessions. That left 17 browser sessions from 25 workspace entries. I matched the original `/goal` text across those 17 sessions and found 13 distinct briefs.
 
-I made a mistake with Croft. I sent the same goal to two sessions. Both finished, so I excluded both rather than pick whichever looked better. I also kept three interrupted starts out of the project results. I could account for all 14 completed sessions and their 14 distinct HTML files, but only **12 projects** belong in this review. The [excluded sessions](#what-i-left-out) remain in the data so the totals can be checked.
+I made a mistake with Croft. I sent the same goal to two sessions. Both finished, so I excluded both rather than pick whichever looked better. I also kept three interrupted starts out of the project results. I could account for all 14 completed sessions and their 14 distinct HTML files, but only **12 projects** belong in this review. The [excluded sessions](#what-i-left-out) stay in the data so the totals can be checked.
 
-For the 11 hosted projects, Harness recorded the model ID `hy4-flash-dev-1215` in the [session inventory](data/sessions.csv). I ran Golden Hour Village locally with Maya-L. They had different briefs. I didn’t run the same scene under controlled conditions at different precisions, so I can describe the local result but can’t put a number on quality lost to quantisation.
+For the 11 hosted projects, Harness recorded the model as `Hy4.1 flash` in the [session inventory](data/sessions.csv). I ran Golden Hour Village locally with Maya-L. They had different briefs. I didn’t run the same scene under controlled conditions at different precisions, so I can describe the local result but I can’t put a number on quality lost to quantisation.
 
 I treated three things separately:
 
@@ -52,6 +52,8 @@ I split the work at the end of the first turn. That first turn could already con
 
 ![Stacked bar chart of first and later tool calls for each build](figures/turn-calls.png)
 
+*Gold is the first turn. Slate blue is later turns. The numbers on the right are first calls + later calls, taken from [revisions.csv](data/revisions.csv).*
+
 **More than a quarter of all calls came after the initial turn.** That figure includes retries, recovery and new requests as well as bug fixes. The local village contributed 171 of those 680 calls. Even without it, the hosted sessions used 509 of 2,278 calls on later turns (22.3%). The median hosted build used 171 calls in total.
 
 The tools returned between 11 and 42 images per project before goal completion. I still spotted gaps in Ceiba’s Blue Window after 42. An image result tells me what was available to the model, not what it noticed. I attached another 21 images across the hosted sessions to show what I meant.
@@ -62,7 +64,7 @@ There are two reasonable ways to count follow-up work. If I split on the goal ma
 
 In six of the 11 hosted projects I raised a problem with water depth, gaps, edges or missing sides: Weather Island, Lifeguard Hut, Flying Boat Picnic, Clapwater Bastion, Beach under the Glacier and Ceiba’s Blue Window. I counted each project once. I didn’t include the glare in Rain Bells or my request to change the river route in the village.
 
-Eight of the 12 briefs explicitly asked for “a connected top, volumetric sides and a finished back”. That describes the whole model. In the water scenes, the difference between a surface and a solid volume was particularly easy to spot when I lowered the camera.
+Eight of the 12 briefs explicitly asked for “a connected top, volumetric sides and a finished back”. That describes the whole model. In the water scenes, the difference between a surface and a solid volume was easy to spot once I lowered the camera.
 
 ![Two views of Clapwater showing the exposed gap and the new water sides, then two Glacier shoreline views with different reflection distortion](figures/water-edges.jpg)
 
@@ -98,7 +100,7 @@ I thought the local quantised model held up really well on this one. The warm li
 
 ### What I ran
 
-I checked which pack actually served the requests. DSH switched from the hosted selection to `maya` before the first request. All 250 assistant messages in this session used `maya / hy4.1-flash`. The [matched request rows](data/maya.csv) identify **Hy4.1-Flash-Maya-L** on both sides of a restart. The private engine startup log showed two GPUs and a 262,144-token context window.
+I checked which pack actually served the requests. DSH switched from the hosted selection to `maya` before the first request. All 250 assistant messages in this session used `maya / Hy4.1 flash`. The [matched request rows](data/maya.csv) identify **Hy4.1 flash** on both sides of a restart. The private engine startup log showed two GPUs and a 262,144-token context window.
 
 I matched each of those 250 messages to a separate engine entry in order: 104 before the restart and 146 after. The prompt length, reused input, fresh input and generated count matched. I recorded the two additional summary requests separately in [compactions.csv](data/compactions.csv). They are not part of the 250. The first prompt used 16,652 input tokens with no reuse and generated 73 tokens. I’m using the pack name from those records. I didn’t inspect the weights independently.
 
@@ -168,7 +170,7 @@ I saw useful persistence too. Ship changed Python runtime when an image comparis
 
 ## What the model reused
 
-I kept builds from other vendors’ models in separate workspaces. I checked whether HY4.1 Flash had opened one of those builds instead of starting its own. **I found no explicit command to read, import or copy a project from those other workspaces.** I did find reuse inside this one. I could inspect the recorded calls, not every file the operating system opened. I checked names and parent paths in normalised arguments, including shell and browser code. Dynamically constructed paths cannot be ruled out.
+I kept builds from other vendors’ models in separate workspaces. I checked whether Hy4.1 flash had opened one of those builds instead of starting its own. **I found no explicit command to read, import or copy a project from those other workspaces.** I did find reuse inside this one. I could inspect the recorded calls, not every file the operating system opened. I checked names and parent paths in normalised arguments, including shell and browser code. Dynamically constructed paths cannot be ruled out.
 
 1. **Shared starting files.** Ten of the 11 hosted runs read `build.ps1` before the first recorded write/edit/patch. Eight also read existing source files. Weather Island read core and water code at 48–64. Ceiba later read Weather Island’s own water module at 44. A shell could also write files, so this is a defined indicator, not a complete reconstruction of the filesystem.
 2. **Shared code in saved outputs.** The 11 hosted HTML files have a byte-identical 669,657-byte first script containing the Three.js licence. That library is not evidence of solution copying. I compared the second scripts across all [66 pairs](data/overlap.csv). **Pagoda and Weather Island** shared the most distinct lines after filtering: 209. Their longest continuous match was 10 lines. **Weather Island and Ceiba** shared 163 distinct lines but had the longest continuous match: 14 lines, starting in the camera projection code. The first measure counts matches anywhere; the second looks for them in the same order without gaps. I see evidence of common setup code, not enough to claim that one whole scene was copied.
@@ -216,7 +218,7 @@ Cache reads were 98.4% of main-set input volume. I kept the local counts separat
 
 I use the same project codes in the tables, images and notes. Each event number refers to that project only. A tool number points to the request; [calls.csv](data/calls.csv) gives the corresponding result and job reference. These notes reconstruct the checks from the sessions. They aren’t a separate play-through of every scene.
 
-### Pagoda — Roof construction
+### Pagoda - Roof construction
 
 `P01` · `sky-temple.html` · goal 949 · 243 calls · 12 tool errors · 49 shell jobs · 31 image results
 
@@ -226,7 +228,7 @@ At 964 I flagged the small huts, not the main pagoda. The agent rebuilt the roof
 
 **Error mix:** `MCP_TOOL_ERROR` × 8, `FS_PATCH_MISMATCH` × 3, `FS_NOT_FOUND` × 1.
 
-### Weather Island — Roofs and underside
+### Weather Island - Roofs and underside
 
 `P02` · `island-weather.html` · goal 999 · 244 calls · 7 tool errors · 29 shell jobs · 41 image results
 
@@ -236,7 +238,7 @@ At 1014 I flagged inverted roofs, transparent sides and underside, plus a jagged
 
 **Error mix:** `MCP_TOOL_ERROR` × 2, `MCP_TIMEOUT` × 2, `FS_NOT_FOUND` × 1, `PATCH_SYNTAX` × 1, `FS_PATCH_MISMATCH` × 1.
 
-### Ship Engine Room — Design revision, not a failed brief
+### Ship Engine Room - Design revision, not a failed brief
 
 `P03` · `ship-engine-room.html` · goal 764 · 165 calls · 7 tool errors · 20 shell jobs · 21 image results
 
@@ -246,7 +248,7 @@ At 779 I asked for a more open model: remove the roof, window and ladder and equ
 
 **Error mix:** `MCP_TOOL_ERROR` × 4, `FS_EDIT_NOT_FOUND` × 1, `INVALID_ARGS` × 1, `AUTO_REVIEW_FAILED` × 1.
 
-### Lifeguard Hut — Water leaking through the cut edge
+### Lifeguard Hut - Water leaking through the cut edge
 
 `P04` · `lifeguard-hut.html` · goal 844 · 185 calls · 7 tool errors · 21 shell jobs · 32 image results
 
@@ -256,7 +258,7 @@ At 858 I reported protruding water and requested better physics. Patches 881 and
 
 **Error mix:** `FS_PATCH_MISMATCH` × 4, `PATCH_SYNTAX` × 2, `MCP_TIMEOUT` × 1.
 
-### Flying Boat Picnic — The first water repair did not settle it
+### Flying Boat Picnic - The first water repair did not settle it
 
 `P05` · `flying-boat-picnic.html` · goal 488 · 141 calls · 6 tool errors · 30 shell jobs · 28 image results
 
@@ -266,7 +268,7 @@ My first request (502) covered tree placement, water depth and flight height. At
 
 **Error mix:** `MCP_TOOL_ERROR` × 4, `FS_NOT_FOUND` × 1, `MCP_TIMEOUT` × 1.
 
-### Clapwater Bastion — Flat sea seen from the side
+### Clapwater Bastion - Flat sea seen from the side
 
 `P06` · `clapwater-bastion.html` · goal 763 · 159 calls · 6 tool errors · 28 shell jobs · 22 image results
 
@@ -276,7 +278,7 @@ At 778 I described a top texture without sides. The response changed the water t
 
 **Error mix:** `MCP_TOOL_ERROR` × 3, `MCP_TIMEOUT` × 2, `FS_EDIT_NOT_FOUND` × 1.
 
-### Clover — Moving foliage at the boundary
+### Clover - Moving foliage at the boundary
 
 `P07` · `clover-amphitheatre.html` · goal 783 · 151 calls · 12 tool errors · 34 shell jobs · 15 image results
 
@@ -286,7 +288,7 @@ At 798 I identified clovers swaying through the side of the land. The response m
 
 **Error mix:** `MCP_TOOL_ERROR` × 4, `MCP_TIMEOUT` × 4, `FS_PATCH_MISMATCH` × 2, `PATCH_SYNTAX` × 2.
 
-### Rain Bells — Rain coverage and glare
+### Rain Bells - Rain coverage and glare
 
 `P08` · `rain-bells-of-the-hill-school.html` · goal 653 · 161 calls · 12 tool errors · 23 shell jobs · 20 image results
 
@@ -296,7 +298,7 @@ At 668 I wanted rain across the whole shot and less reflection. Calls 865 and 87
 
 **Error mix:** `MCP_TOOL_ERROR` × 6, `MCP_TIMEOUT` × 5, `PATCH_SYNTAX` × 1.
 
-### Beach under the Glacier — Repeated shoreline regression
+### Beach under the Glacier - Repeated shoreline regression
 
 `P09` · `beach-under-the-glacier.html` · goal 1343 · 355 calls · 20 tool errors · 96 shell jobs · 40 image results
 
@@ -306,7 +308,7 @@ I reported missing water, a stepped glacier and spikes (1358), then persistent s
 
 **Error mix:** `MCP_TIMEOUT` × 13, `MCP_TOOL_ERROR` × 6, `FS_PATCH_MISMATCH` × 1.
 
-### Ceiba’s Blue Window — Underwater gaps after many checks
+### Ceiba’s Blue Window - Underwater gaps after many checks
 
 `P10` · `ceibas-blue-window.html` · goal 1195 · 303 calls · 5 tool errors · 24 shell jobs · 53 image results
 
@@ -316,7 +318,7 @@ At 1216 I reported separated surfaces and gaps. At 1474 I still saw holes and as
 
 **Error mix:** `MCP_TIMEOUT` × 3, `MCP_TOOL_ERROR` × 2.
 
-### Chestnut — Root placement and mixed console evidence
+### Chestnut - Root placement and mixed console evidence
 
 `P11` · `chestnut-switchbacks.html` · goal 811 · 171 calls · 10 tool errors · 29 shell jobs · 16 image results
 
@@ -326,7 +328,7 @@ At 826 I saw roots that read as upside-down trees. Calls 908 and 918 used new co
 
 **Error mix:** `MCP_TIMEOUT` × 5, `MCP_TOOL_ERROR` × 3, `FS_EDIT_NOT_FOUND` × 2.
 
-### Golden Hour Village — Local Maya case study
+### Golden Hour Village - Local Maya case study
 
 `P12` · `golden-hour-village.html` · goal 478 · 264 calls · 10 tool errors · 2 shell jobs · 33 image results
 
@@ -376,4 +378,4 @@ I counted successful `read` calls before the first `write`, `edit` or `apply_pat
 
 I’d keep the first delivery and give the model a short inspection list before I gave it my own feedback. For a cutaway, I’d ask for a low orbit and a view from underneath. For water, I’d keep the camera fixed on the join and watch a full wave cycle. For a walking route, I’d ask for the height of the deck under the walker and the clearance from the nearest obstacle.
 
-That last check is why the village stands out for me. I liked the look of it, but the useful part of the exchange was getting from “someone walks through the bridge” to two numbers I could compare. I’d trust HY4.1 Flash to build the next scene. I’d still move the camera myself before I called it finished.
+That last check is why the village stands out for me. I liked the look of it, but the useful part of the exchange was getting from “someone walks through the bridge” to two numbers I could compare. I’d trust Hy4.1 flash to build the next scene. I’d still move the camera myself before I called it finished.

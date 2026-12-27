@@ -1,3 +1,3 @@
 key,seq,model,input_fresh,input_cache_read,output,total
-P12,870,Hy4.1-Flash-Maya-L,226193,0,1798,227991
-P12,1203,Hy4.1-Flash-Maya-L,1079,135391,4976,141446
+P12,870,Hy4.1 flash,226193,0,1798,227991
+P12,1203,Hy4.1 flash,1079,135391,4976,141446
