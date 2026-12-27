@@ -1,59 +1,138 @@
-# HY4.1 Flash in DeepSeek Harness: what happened after the first build?
+# HY4.1 Flash in DeepSeek Harness: what I found when I moved the camera
 
-**26 December 2026 · Browser scenes only · Evidence cut 23:59:12 UTC**
+The sea around Clapwater Bastion looked convincing from above. From the side I could see straight through the gap between the waves and the seabed. HY4.1 Flash had built the surface of the sea and left out the sides. Its tools had already returned 17 images, and DeepSeek Harness had marked the goal complete.
 
-The model could build a convincing scene and then miss something obvious when the camera moved. Flying Boat had water with no visible sides. Weather Island had inverted roofs and a transparent underside. In the local village, a pedestrian walked through the bridge rather than over it. These were user observations after Harness had marked the goal complete.
+That gap sums up what I found across **12 interactive browser scenes**. The model could build a detailed scene, open it in a browser and run quite specific checks. What it often missed was the question I actually needed the check to answer. Does the water join the land? Can a person walk across the bridge? Do the leaves stay inside the model when the wind picks up?
 
-The most useful distinction is between **getting a scene running** and **getting it right from every view**. Across the 12 projects reviewed, 680 of 2,542 calls came in later turns. Those turns accounted for 38.7% of reported assistant-message tokens. Some of that work was new art direction. It would be wrong to call all of it rework, or to call every first pass a failure.
+I got some really good results by talking through what looked wrong, pointing to the exact part of the scene and asking for another pass. I was particularly impressed with the [local build of Golden Hour Village](#golden-hour-village-on-local-maya-l). I also had to ask for changes on every project. Some were fixes. Others were changes I decided I wanted once I saw the result.
 
-![Twelve later scene views with references to the original results](figures/scenes.jpg)
+![Selected browser captures from the twelve projects, with project codes and event numbers](figures/scenes.jpg)
 
-*Selected captures from the recorded runs, not fresh renders. Each label gives a session key and a result sequence. A later capture is not necessarily the final file or a matched before/after view.*
+*I chose one view per project from the images the tools returned. These are working views, not necessarily the last version of each file. The code and number under each picture identify its [source event](data/figures.csv).*
 
-## Which sessions count?
+[Method](#what-i-counted) · [Revisions](#how-much-work-came-after-the-first-build) · [Water](#why-the-water-kept-going-wrong) · [Local model](#golden-hour-village-on-local-maya-l) · [Tool errors](#where-the-tools-failed) · [Reuse](#what-the-model-reused) · [Tokens](#what-the-token-counts-mean) · [All 12 projects](#project-notes) · [Checks](#how-i-checked-the-records)
 
-The new `Hy4.1 flash (sanitised)` workspace contained **25 sessions**. Eight Blender sessions were left out of the export and analysis. The remaining 17 records of work represent 13 distinct objective texts. Fourteen sessions reached an explicit goal-complete event. All 14 corresponding HTML files were present and had distinct hashes at the snapshot.
+## What I counted
 
-- **Main set: 12 projects.** Eleven used the hosted `hy41-flash` route (`hy4-flash-dev-1215`). Golden Hour Village used local `maya` (`hy4.1-flash`). Each counts once. These were different briefs, not a controlled comparison of providers or model precision.
-- **Croft: testing error.** The tester accidentally submitted the same goal to two sessions. Both logs survived. Both wrote to the same file four seconds apart. Neither counts in the main figures. The prompt counts once in the inventory. No conclusion about model intent follows from this.
-- **Three interrupted attempts** remain in the archive, not the main figures. They are listed at the end. Do not divide 14 by 17 to estimate model reliability.
+I used only the new **HY4.1 Flash (sanitised)** workspace in DeepSeek Harness (DSH). I left out all eight Blender sessions. That left 17 browser sessions from 25 workspace entries. I matched the original `/goal` text across those 17 sessions and found 13 distinct briefs.
 
-## Time and work per project
+I made a mistake with Croft. I sent the same goal to two sessions. Both finished, so I excluded both rather than pick whichever looked better. I also kept three interrupted starts out of the project results. I could account for all 14 completed sessions and their 14 distinct HTML files, but only **12 projects** belong in this review. The [excluded sessions](#what-i-left-out) remain in the data so the totals can be checked.
 
-Times are **minutes:seconds**. Goal time runs from the first turn start to the first explicit goal completion. Turn time sums all start-to-end intervals, including tool waits and failed turns, excluding gaps between turns. Later calls start in turn 2. Errors are structured tool errors only. An input is a direct user message, not the original goal or a Harness reminder. Click a project for the exact original prompt.
+I ran 11 projects through the hosted model and one through the Maya engine on my own hardware. They had different briefs. I didn’t run the same scene under controlled conditions at different precisions, so I can describe the local result but can’t put a number on quality lost to quantisation.
 
-| Project | Key | Goal | Turn time | Calls | Later | Errors | Inputs | Output tokens |
-|---|---|---|---|---|---|---|---|---|
-| [Pagoda](briefs/sky-temple.txt) | da35 | 131:48 | 159:04 | 243 | 74 | 12 | 1 | 156,227 |
-| [Weather Island](briefs/island-weather.txt) | 6606 | 90:46 | 119:36 | 244 | 59 | 7 | 1 | 167,869 |
-| [Ship Engine Room](briefs/ship-engine-room.txt) | 744f | 51:35 | 58:23 | 165 | 23 | 7 | 1 | 142,698 |
-| [Lifeguard Hut](briefs/lifeguard-hut.txt) | a50b | 62:07 | 73:02 | 185 | 30 | 7 | 1 | 145,800 |
-| [Flying Boat Picnic](briefs/flying-boat-picnic.txt) | 70dc | 40:40 | 64:26 | 141 | 49 | 6 | 2 | 130,572 |
-| [Clapwater Bastion](briefs/clapwater-bastion.txt) | 63a2 | 40:59 | 48:01 | 159 | 17 | 6 | 1 | 110,710 |
-| [Clover](briefs/clover-amphitheatre.txt) | 7405 | 42:09 | 47:17 | 151 | 12 | 12 | 1 | 116,049 |
-| [Rain Bells](briefs/rain-bells-of-the-hill-school.txt) | 68aa | 40:17 | 59:24 | 161 | 40 | 12 | 1 | 123,823 |
-| [Beach under the Glacier](briefs/beach-under-the-glacier.txt) | afeb | 67:16 | 120:44 | 355 | 117 | 20 | 4 | 212,563 |
-| [Ceiba’s Blue Window](briefs/ceibas-blue-window.txt) | 6592 | 74:36 | 112:15 | 303 | 68 | 5 | 2 | 169,442 |
-| [Chestnut](briefs/chestnut-switchbacks.txt) | cbaa | 46:17 | 56:55 | 171 | 20 | 10 | 1 | 114,067 |
-| [Golden Hour Village](briefs/golden-hour-village.txt) | a2e3 | 52:54 | 128:52 | 264 | 171 | 10 | 4 | 171,366 |
+I treated three things separately:
 
-The hosted median was **51:35 to goal**, **64:26 in turns** and **171 calls**. Runs overlapped. In particular, Weather Island, Ship, Lifeguard and Flying Boat all started between 18:22 and 18:24 UTC. Summing their times does not give the duration of the test day. Approval waits, browser contention and different briefs also make this a poor inference-speed benchmark.
+1. **Delivery.** Did DSH record an explicit goal completion, and was the HTML file present?
+2. **Execution.** Did a tool return a result? Did the command it launched actually succeed?
+3. **Visual quality.** Did the change address the problem I reported? Where I only have a console check or a different camera angle, I say so.
 
-Every main project received a later message. The tester sent 20 such messages and 21 images. A message is not necessarily a new turn: Glacier received two messages in its second turn. Counting from the exact goal marker gives 681 later calls. Counting from the end of turn 1 gives 680. The difference is Ceiba’s `present` call at 1203, before the user requested changes.
+The logs for the 12 projects contain 2,481 assistant messages and 1,453 recorded reasoning blocks. I counted 2,542 issued tool calls. A single assistant message can request several tools, or none. Of 210 records labelled `user/message`, only **20** were my direct follow-ups. Harness also puts reminders and other context under that label. I counted my original goals separately.
 
-## What kept going wrong?
+## How much work came after the first build?
 
-### The camera hid weak geometry
+I split the work at the end of the first turn. That first turn could already contain hundreds of steps, including edits, screenshots and retries. It wasn’t a single model response. The links below open the exact briefs. “Errors” counts structured tool failures across all turns. “Images” counts tool image results **before** the first goal-complete marker. “Replies” counts my follow-ups.
 
-Six hosted scenes had explicit feedback about water edges, gaps, missing sides or depth: Weather Island, Lifeguard, Flying Boat, Clapwater, Glacier and Ceiba. This is a manual coding of the comments, not a count of all scenes with water. Rain Bells’ reflectivity preference and Village’s river routing are outside this count.
+| Project | ID | First calls | Later calls | Errors | Images | Replies | Output tokens |
+|:--|:--|--:|--:|--:|--:|--:|--:|
+| [Pagoda](briefs/sky-temple.txt) | P01 | 169 | 74 | 12 | 15 | 1 | 156,227 |
+| [Weather Island](briefs/island-weather.txt) | P02 | 185 | 59 | 7 | 35 | 1 | 167,869 |
+| [Ship Engine Room](briefs/ship-engine-room.txt) | P03 | 142 | 23 | 7 | 18 | 1 | 142,698 |
+| [Lifeguard Hut](briefs/lifeguard-hut.txt) | P04 | 155 | 30 | 7 | 25 | 1 | 145,800 |
+| [Flying Boat Picnic](briefs/flying-boat-picnic.txt) | P05 | 92 | 49 | 6 | 19 | 2 | 130,572 |
+| [Clapwater Bastion](briefs/clapwater-bastion.txt) | P06 | 142 | 17 | 6 | 17 | 1 | 110,710 |
+| [Clover](briefs/clover-amphitheatre.txt) | P07 | 139 | 12 | 12 | 12 | 1 | 116,049 |
+| [Rain Bells](briefs/rain-bells-of-the-hill-school.txt) | P08 | 121 | 40 | 12 | 15 | 1 | 123,823 |
+| [Beach under the Glacier](briefs/beach-under-the-glacier.txt) | P09 | 238 | 117 | 20 | 16 | 4 | 212,563 |
+| [Ceiba’s Blue Window](briefs/ceibas-blue-window.txt) | P10 | 235 | 68 | 5 | 42 | 2 | 169,442 |
+| [Chestnut](briefs/chestnut-switchbacks.txt) | P11 | 151 | 20 | 10 | 11 | 1 | 114,067 |
+| [Golden Hour Village](briefs/golden-hour-village.txt) | P12 | 93 | 171 | 10 | 11 | 4 | 171,366 |
+| **All projects** | | **1,862** | **680** | **114** | **236** | **20** | **1,761,186** |
 
-Two failure patterns stand out. First, a surface can read correctly from above but look paper-thin when the camera drops. Second, motion can break something that looks right in a still: clovers swing through a wall, waves expose the seabed and walkers cut through objects. Pagoda and Weather Island also both needed roof work. A useful acceptance pass would include a low orbit, underside, waterline close-up, and a full movement cycle with the same camera before and after the edit.
+![Stacked bar chart of first and later tool calls for each build](figures/turn-calls.png)
 
-**Glacier is the clearest regression.** It had the most calls (355), the most direct image feedback (9 images) and four user messages. After two reports about the shoreline, the tester said the next change exposed the sand and made reflections worse. The final runtime check was clean. It cannot establish that the shoreline looked right. The last recorded judgement from the tester was a request, not an acceptance.
+**More than a quarter of all calls came after the initial turn.** That figure includes retries, recovery and new requests as well as bug fixes. The local village contributed 171 of those 680 calls. Even without it, the hosted sessions used 509 of 2,278 calls on later turns (22.3%). The median hosted build used 171 calls in total.
+
+The tools returned between 11 and 42 images per project before goal completion. I still spotted gaps in Ceiba’s Blue Window after 42. An image result tells me what was available to the model, not what it noticed. I attached another 21 images across the hosted sessions to show what I meant.
+
+There are two reasonable ways to count follow-up work. If I split on the goal marker instead, I get 681 calls after completion. The extra one is Ceiba’s `present` call at event 1203. The goal had closed at 1195, but I hadn’t asked for a change yet. That’s why I use 680 for the chart. [Turn breakdown](data/revisions.csv) · [Goal breakdown](data/phases.csv) · [My feedback](data/feedback.csv)
+
+## Why the water kept going wrong
+
+In six of the 11 hosted projects I raised a problem with water depth, gaps, edges or missing sides: Weather Island, Lifeguard Hut, Flying Boat Picnic, Clapwater Bastion, Beach under the Glacier and Ceiba’s Blue Window. I counted each project once. I didn’t include the glare in Rain Bells or my request to change the river route in the village.
+
+Eight of the 12 briefs explicitly asked for “a connected top, volumetric sides and a finished back”. That describes the whole model. In the water scenes, the difference between a surface and a solid volume was particularly easy to spot when I lowered the camera.
+
+![Two views of Clapwater showing the exposed gap and the new water sides, then two Glacier shoreline views with different reflection distortion](figures/water-edges.jpg)
+
+*Top: look along the right edge of the base. Bottom: look at the dark bands below the ice. I’ve used actual tool captures. The waves are at different points in their cycle.*
+
+### Clapwater: a fix I could see and measure
+
+The top-left capture (P06, 752) already shows the gap. I pointed it out at 778. At 791 the model built sides around the perimeter, matching the resolution of the moving surface. The vertex shader, which positions the points of the mesh, used `mix(h, aBed, aSide)` to place each point between wave height and bed height. That let the upper rim move with the waves while the lower rim stayed on the bed.
+
+It adjusted the shading at 835 and rebuilt the file. The check at 847 measured edge heights from −0.143 to 0.138 with a bed corner at −1.735 in scene units. At 854 I could see blue sides filling the gap. I found the combination useful: the picture showed the change and the numbers explained why the top edge could follow the waves.
+
+### Glacier: a change that made things worse
+
+Beach under the Glacier took 355 calls, more than any other project. I sent four messages and nine images. I pointed out missing water and spikes at 1358. The spikes were still there at 1660. At 1865 I said the change had made it worse. More sand showed through and the reflections were distorted. At 1973 I suggested extending the water under the sand.
+
+One change at 1976 moved the shader’s cut-off from `if (depth < 0.012) discard;` to `if (depth < -0.45) discard;`. That let the water extend further into the bank before the shader stopped drawing it. The model also changed the foam and opacity, so I can’t attribute the whole difference to one line.
+
+The distortion is less obvious in capture 2004 than in 1827. But the waves moved, and another edit followed at 2013. The final check at 2025 found no page errors. I didn’t confirm that the spikes had gone. I’d want a fixed view of the same shoreline through a complete wave cycle before calling that fixed.
+
+### The same problem away from water
+
+A clover leaf can start inside the edge of the land and swing straight through it. A villager can stand correctly on the road and then walk through a stall. The model was much better at checking these problems once I described the movement and the boundary together. In Ceiba, a test showing that waves responded to wind still didn’t answer my question about holes under the surface.
+
+I also changed my mind about the Ship Engine Room. I wanted the roof, window and ladder removed so I could see inside. I’ve counted the work, but I wouldn’t call that a failure to follow the original brief.
+
+## Golden Hour Village on local Maya-L
+
+I thought the local quantised model held up really well on this one. The warm light coming through the windows, the stalls around the well and the river winding past the church made it feel like a place. I liked the result a lot more after the revisions. It took repeated prompts, and I had to be quite specific about what needed fixing.
+
+![Six views from Golden Hour Village, from the first river and dusk views to the market, bridge and revised river](figures/village.jpg)
+
+*The first two views are from the initial turn. The others show the revised river, plaza and bridge. I used screenshots to guide my feedback across the builds. The village log itself has 33 tool images and four direct text messages, with no image attached to those four messages.*
+
+### What I ran
+
+I checked which pack actually served the requests. DSH switched from the hosted selection to `maya` before the first request. All 250 assistant messages in this session used `maya / hy4.1-flash`. The [engine records](data/maya.csv) identify **Hy4.1-Flash-Maya-L** on both sides of a restart, with two GPUs and a 262,144-token context window.
+
+I matched each of those 250 messages to a separate engine entry in order: 104 before the restart and 146 after. The prompt length, reused input, fresh input and generated count matched. Two additional summary requests matched too. The first prompt used 16,652 input tokens with no reuse and generated 73 tokens. I’m using the pack name from those records. I didn’t inspect the weights independently.
+
+### Getting people across the bridge
+
+The first turn used 93 calls. The lighting and reflections were already there, but the river was too short, the church sat too low and some objects floated. A person walked through the bridge. That last issue gave me a much more useful test than asking whether the village looked finished.
+
+- **Events 493 and 584.** I sent the same detailed correction twice. The server stopped during the first correction turn. Two more turns ended in connection refusal. The 16 transport failures in the log weren’t 16 more instructions from me.
+- **Event 848.** I wanted the paths to stop at the outer paved ring instead of running into the well. I also pointed out a house overlapping the church, a path going into the wheat and the shape of the river. The overhead and extended-river views at 1020 and 1111 show the response. Pedestrians still clipped through objects.
+- **Event 1137.** I asked for clearance around the well, stalls, buildings, fences and other people. I also wanted longer paths, more trees and a wider field. The model then checked where the walkers actually went.
+
+At 1304 the movement check reported minimum clearances of 1.05 scene units from obstacles, 3.35 from fences and 0.92 from other walkers. It flagged no low-terrain samples. At 1359 the walker and the bridge deck both had a height of **0.66**, with the water at **−0.95**. That’s the check I wanted: is the person on the deck where they cross the river?
+
+Those were samples from the build’s own checks, not proof that every route was clear. The model made a later edit to the day and dusk controls at 1414. It reloaded at 1419, found no logged warnings or errors at 1424 and reported a ready state at 1429.
+
+| Turn | Outcome | Calls | Fresh input | Cache reads | Output |
+|--:|:--|--:|--:|--:|--:|
+| 1 | First delivery | 93 | 128,349 | 8,714,860 | 82,396 |
+| 2 | Server stopped | 16 | 38,568 | 2,520,241 | 23,466 |
+| 3 | Connection refused | 0 | 0 | 0 | 0 |
+| 4 | Connection refused | 0 | 0 | 0 | 0 |
+| 5 | Resumed and completed | 40 | 220,201 | 7,730,473 | 14,518 |
+| 6 | Layout revision | 56 | 115,299 | 5,348,218 | 21,463 |
+| 7 | Movement and detail revision | 59 | 107,160 | 4,855,979 | 29,523 |
+
+Zero means no recorded assistant usage in that turn. The table excludes separate summaries. [All turn records](data/turns.csv)
+
+The village was the only project where later turns used more tools than the first: **171 of 264 calls (64.8%)**. They accounted for 70.2% of its assistant-message token volume. Some of that was recovery from the restart. I wouldn’t use those figures to argue that quantisation caused the extra work.
+
+My takeaway is that I could get a really good result out of this local model if I gave it enough detail and didn’t expect a perfect first go. Asking for the paths to end at the edge of the paved ring gave it a boundary it could implement. A general request to improve the village wouldn’t have told it which part I cared about.
+
+## Where the tools failed
 
 ### Most tool errors came from browser checks
 
-There were **114 structured errors in 2,542 calls (4.5%)**. Browser tools accounted for 87 of them (76.3%), despite being 674 of the calls. The 11 hosted projects contributed 104 errors across 2,278 calls. Village had 10 across 264. This is a tool-use profile, not a model accuracy score.
+I counted **114 structured errors in 2,542 calls (4.5%)**. Browser tools accounted for 87 of them (76.3%), despite being 674 of the calls. The 11 hosted projects contributed 104 errors across 2,278 calls. Village had 10 across 264. I wouldn’t use the error rate as a model accuracy score. A browser timeout, a malformed edit and a defect in the generated page are different things.
 
 | Tool or group | Calls | Errors | Error rate |
 |---|---|---|---|
@@ -69,7 +148,7 @@ There were **114 structured errors in 2,542 calls (4.5%)**. Browser tools accoun
 
 The indented browser rows are subsets. The full breakdown is in [tool-summary.csv](data/tool-summary.csv).
 
-- **Timeouts:** 38 browser errors had code `MCP_TIMEOUT`. Another 22 of 49 `MCP_TOOL_ERROR` results contained timeout wording. The 38 explicit timeouts had a median wait of 60.0 seconds. They consumed 38.1 summed call-minutes, not necessarily 38.1 extra minutes of elapsed time. A timeout does not prove the page operation never ran.
+- **Timeouts:** 38 browser errors had code `MCP_TIMEOUT`. Another 22 of 49 `MCP_TOOL_ERROR` results contained timeout wording. The remaining 27 had neither of those indicators. A timeout does not prove the page operation never ran.
 - **Wrong execution context:** both Pagoda (636) and Ship (294) tried `require` where it was not defined. Village (750) tried to access `villagers` without a visible binding. Some checks failed before they could test the scene.
 - **Recovery:** after 87 browser errors, the next issued call used a different tool 34 times, changed arguments on the same tool 48 times and repeated the tool and arguments exactly 5 times. The next call returned without a structured error 74 times. This measures a change of approach or a clean call, not a confirmed fix. Only calls issued after the error result count.
 
@@ -77,61 +156,45 @@ The indented browser rows are subsets. The full breakdown is in [tool-summary.cs
 
 All six `PATCH_SYNTAX` errors combined a patch input with `old_string` and `new_string` fields from the direct edit interface. They occurred in Weather Island, Lifeguard, Clover and Rain Bells. Three immediate retries used a corrected patch and three switched to `edit`; none of those next calls returned a structured error. The JSON itself parsed in every case. This is a tool-format issue, not a broken JSON stream.
 
-**Patch size also mattered in this sample.** Excluding syntax errors, the context mismatch counts were 3/154 for one or two `@@` markers (1.9%), 3/65 for three to five (4.6%) and 5/27 for six or more (18.5%). Eight zero-marker attempts had no mismatch. Larger patches may also be harder tasks; the data do not prove causation. After the 11 mismatches, the next action was read/search six times, patch four times and direct edit once. A practical rule is to reread the target and split changes when several regions have moved.
+**Patches with more separate changes failed to match more often.** Excluding syntax errors, the context mismatch counts were 3/154 for one or two `@@` markers (1.9%), 3/65 for three to five (4.6%) and 5/27 for six or more (18.5%). Eight zero-marker attempts had no mismatch. Larger patches may also be harder tasks; the data do not prove causation. After the 11 mismatches, the next action was read/search six times, patch four times and direct edit once. I’d ask it to reread the target and split the patch when several regions have moved.
 
-### A successful shell launch is not a successful command
+### Why I checked the command exit codes
 
 All 385 main PowerShell launches returned without a structured tool error. **14 commands exited 1.** Six were Glacier diagnostic scripts, three Pagoda inspections, and one each in Weather Island, Ship, Lifeguard, Rain Bells and Chestnut. Pagoda 169 actually produced the HTML before its inspection failed. Rain Bells 623 returned no useful explanation. Three zero-exit jobs still emitted meaningful error text: Flying Boat 685 and Glacier 1570/1706. The latter were failed image crops. These are separate observations, not 17 broken builds.
 
-The model also showed useful persistence. Ship changed Python runtime when an image comparison failed. Clapwater checked edge movement against the seabed. Flying Boat eventually counted top and bottom side vertices. These are better tests than relying on a blank console, provided they address the original complaint.
+I saw useful persistence too. Ship changed Python runtime when an image comparison failed. Clapwater checked edge movement against the seabed. Flying Boat eventually counted top and bottom side vertices. These are better tests than relying on a blank console, provided they address the original complaint.
 
-## Was another model’s work used?
+## What the model reused
 
-**I found no explicit tool command to open, import or copy a competing model’s workspace, including Kimi, in this batch.** I did find substantial reuse *inside* the selected workspace. Those findings can both be true. The scope is the recorded calls, not a system-wide filesystem trace. Names and parent paths were checked in normalised arguments, including shell and browser code. Dynamically constructed paths cannot be ruled out.
+**I found no explicit tool command to open, import or copy a competing model’s workspace, including Kimi, in this batch.** I did find substantial reuse *inside* my test workspace. Those findings can both be true. I could inspect the recorded calls, not every file the operating system opened. I checked names and parent paths in normalised arguments, including shell and browser code. Dynamically constructed paths cannot be ruled out.
 
 1. **Shared starting files.** Ten of the 11 hosted runs read `build.ps1` before the first recorded write/edit/patch. Eight also read existing source files. Weather Island read core and water code at 48–64. Ceiba later read Weather Island’s own water module at 44. A shell could also write files, so this is a defined indicator, not a complete reconstruction of the filesystem.
 2. **Shared code in saved outputs.** The 11 hosted HTML files have a byte-identical 669,657-byte first script containing the Three.js licence. That library is not evidence of solution copying. Comparing the second scripts separately, Weather Island and Ceiba shared 163 distinct filtered lines, with a longest continuous match of 14 filtered lines beginning in camera projection. That supports common scaffolding, not a wholesale copy. See [overlap.csv](data/overlap.csv) and the method below.
 3. **Shared browser.** Flying Boat 153 and Weather Island 241 showed Lifeguard stack traces. Chestnut 174 pointed at Glacier and 204 at Ceiba. An exception in another tab is not evidence that the current project threw it, or that its code was copied. Later checks often targeted pages by URL or opened new contexts. Separate browser profiles would make this much easier to audit.
-4. **Literal folder rule.** The briefs prohibited looking outside the workspace. Seven hosted sessions successfully read images in the Harness browser-output directory outside it. Ship 690 also used an external Python runtime. These are not competing project builds, but the literal file boundary was not airtight. A prompt saying “sanitised” is no substitute for isolation.
+4. **Literal folder rule.** The briefs prohibited looking outside the workspace. Seven hosted sessions successfully read images in the Harness browser-output directory outside it. Ship 690 also used an external Python runtime. These are not competing project builds, but the literal file boundary was not airtight. Calling the workspace “sanitised” didn’t isolate the files or the browser.
 
-For a clean rerun, create one directory per attempt, seed only permitted libraries, record the starting files, and give each run its own browser context. Preserve the first delivered HTML before asking for improvements. This archive can reconstruct the conversation; a final file hash alone cannot reconstruct every intermediate file.
+If I repeated this test, I’d start each attempt in its own empty folder with only the permitted libraries. I’d give it its own browser context and keep a copy of the first HTML file before asking for changes. A log can tell me that a particular edit ran. A final file hash can’t tell me exactly what the first version contained.
 
-## Golden Hour Village: local HY4.1 Flash
+## What the token counts mean
 
-**The local quant held up well in the tester’s judgement, with detailed direction.** The village became a scene worth showing, not a first-prompt success. The tester described talking through changes, giving specific corrections and using screenshots to guide follow-up work. The narrow river, warm windows and market stalls are visible in the later views. The strongest evidence of iteration is not just the lighting. It is the shift from “the person walks through the bridge” to checks that compare walking height with the bridge deck.
+The 12 builds generated **1,761,186 output tokens** in their recorded assistant messages. The much larger total below counts input read again on later requests. I separated the fresh input from those cache reads so I wouldn’t mistake 425 million tokens of request volume for 425 million tokens of new writing.
 
-![Six recorded camera angles from the local village session](figures/village.jpg)
+### Where the revisions used tokens
 
-*The direct Village messages contain text only. There are 33 tool-returned images in this log; the 21 images attached to direct user messages in the main set belong to hosted sessions. The tester’s account describes the feedback process, not a claim that every screenshot was uploaded into this particular chat. The stills do not establish collision-free motion or parity with full precision.*
+| Measure | First turns | Later turns | Later share |
+|:--|--:|--:|--:|
+| Tool calls | 1,862 | 680 | 26.8% |
+| Structured errors | 90 | 24 | 21.1% |
+| Fresh input | 3,583,276 | 3,102,729 | 46.4% |
+| Cache reads | 255,591,532 | 161,238,271 | 38.7% |
+| Output | 1,391,388 | 369,798 | 21.0% |
+| Message tokens | 260,566,196 | 164,710,798 | 38.7% |
 
-### Which model actually ran?
+The later turns accounted for **21.0% of output but 46.4% of fresh input**. A short message about a broken bridge can send the agent back to the source code, the browser and the image tools. The words I typed are only part of what it reads. The effect was still visible without the local run: the hosted revisions accounted for 17.7% of hosted output and 43.1% of fresh input.
 
-The tester recalled Maya-XL. The records support **Hy4.1-Flash-Maya-L in the Maya engine**. DSH initially selected a hosted route, switched to `maya` before the first request, and recorded `maya / hy4.1-flash` for all 250 assistant messages. The Maya server log identifies the L pack on both sides of the restart, with two GPUs and context 262,144. Each of those 250 messages matched a unique server row in order, on prompt length, reused input, newly read input and generated count. The two extra summary requests matched as well. The first prompt had 16,652 input tokens with no reuse and produced 73 tokens. No matching evidence pointed to XL. This identifies the pack; it is not an independent inspection of the weight files.
+### Reconciling the records
 
-### How the result changed
-
-- **20:29:50–21:22:45 UTC:** the first goal took 52:54 by millisecond timestamps. The early views already had a distinct silhouette, warm lighting and reflections. The first turn used 93 calls. Goal completion did not catch the short river, sunken church, floating objects or bridge crossing.
-- **493 and 584:** the same detailed feedback appears twice. The first correction turn ended with the server stopping. Two following turns ended in connection refusal. Sixteen transport attempts are not sixteen separate human prompts. The fifth turn completed after recovery. Do not treat a resubmission during a restart as a new quality complaint.
-- **848:** the paths were meant to terminate at the outer paved ring, not converge on the well. The tester also called out a house overlapping the church, a path entering the wheat field and the river shape. Calls in this phase led to the overhead and extended-river views at results 1020 and 1111. An apparently clean finish at 1129 still missed pedestrian collisions.
-- **1137:** the tester requested clearance around the well, stalls, people, buildings and fences, longer paths, more trees and a larger field. At 1304 a six-second diagnostic reported minima of 1.05 for obstacles, 3.35 for fences and 0.92 for peers in scene units, with no flagged low-terrain samples. At 1359 a bridge check reported matching deck and walking heights of 0.66 above a water level of −0.95. These are the build’s own samples. An edit at 1414 came later, followed by a reload, zero logged warnings/errors at 1424 and a ready state at 1429. The final turn ended at 23:58:55.
-
-| Turn | Start UTC | End UTC | Duration | Outcome | Calls | Message tokens |
-|---|---|---|---|---|---|---|
-| 1 | 20:29:50 | 21:23:05 | 53:14 | completed | 93 | 8,925,605 |
-| 2 | 22:26:10 | 22:38:50 | 12:39 | error | 16 | 2,582,275 |
-| 3 | 22:44:38 | 22:45:07 | 0:29 | error | 0 | 0 |
-| 4 | 22:47:36 | 22:48:06 | 0:30 | error | 0 | 0 |
-| 5 | 22:49:03 | 23:08:46 | 19:43 | completed | 40 | 7,965,192 |
-| 6 | 23:11:30 | 23:32:57 | 21:26 | completed | 56 | 5,484,980 |
-| 7 | 23:38:05 | 23:58:55 | 20:50 | completed | 59 | 4,992,662 |
-
-**209:04 elapsed, 128:52 in turns, 75:37 of that in later turns.** The later turns accounted for 171 of 264 calls (64.8%) and 70.2% of message tokens. That includes interrupted work. The server’s 250 matched response rows recorded 171,366 generated tokens over 4,778.3 seconds of decode time, or 35.86 tokens/s in aggregate. This excludes prompt processing, context summaries, tool work and human pauses. It is not end-to-end throughput.
-
-The Village used a CDN for Three.js, which its prompt allowed. The other main builds embedded the library. Village was not a matched local-versus-hosted test. A defensible conclusion is that this quantised model produced a result the tester liked after specific direction. This does not measure how much quality quantisation retained.
-
-## Token accounting and operational interruptions
-
-These are additive totals from assistant-message usage fields. The cache column is **repeated context**, not newly authored content. All 2,879 usage-bearing message rows satisfy `total = inputTokens + cacheReadTokens + outputTokens`, counting missing cache fields as zero. Do not add the total column to its components. No prices or provider invoice are implied.
+I checked all 2,879 assistant messages with usage fields across the full export. In each case, `total = fresh input + cache reads + output`. I counted an omitted cache-read component as zero on otherwise measured rows. The main row combines the hosted and village rows. The final row adds the two excluded groups to that main row.
 
 | Set | Fresh input | Cache reads | Output | Total |
 |---|---|---|---|---|
@@ -142,149 +205,167 @@ These are additive totals from assistant-message usage fields. The cache column 
 | Interrupted • excluded | 151,217 | 1,291,068 | 34,633 | 1,476,918 |
 | All exported • 17 | 7,362,259 | 479,639,719 | 2,061,534 | 489,063,512 |
 
-- Cache reads represent 98.4% of input volume in the main set. The 12 projects generated 1,761,186 output tokens, not 425 million. The large number measures repeated request volume. The 11 hosted projects alone generated 1,589,820 output tokens. Billing needs the actual route’s tariff, including any cache prices.
-- Village alone recorded two context-window exceptions (864, 1201). Harness compacted the context, meaning it summarised earlier work for subsequent requests. The two separate summary events (870, 1203) add 227,272 fresh input, 135,391 reused and 6,774 generated tokens. **Including summaries: Village 30,320,151; main 425,646,431; exported 489,432,949** reported tokens. One interrupted Weather message (23aa:119) had no usage. Missing is not measured zero.
-- The archive contains 44 attempt records. Hosted runs account for 22 image-offload requests (Weather 8, Ceiba 12, Flying Boat 2) and the Weather idle timeout. Village has 16 transport errors, one server-stop error and the two context exceptions. Two interrupted attempts had empty streams. These are separate from tool results. No nonzero usage was found in the attempt stream usage entries. Do not sum streamed copies of final usage.
-- Local tokens are not purchased API tokens. For a later equivalent-cost estimate use separate rates per million for fresh input, cached input and output. Confirm definitions against the provider and date. Do not add an estimated price to a billed amount for the same request.
+Cache reads were 98.4% of main-set input volume. I kept the local counts separate from hosted usage. They aren’t purchased tokens. A bill would also need the provider’s actual rates and cache policy.
 
-## Project incident index
+- **Context limits.** Only the village recorded two context-window exceptions (864, 1201). Harness compacted the context, meaning it summarised earlier work for subsequent requests. The two separate summary events (870, 1203) add 227,272 fresh input, 135,391 reused and 6,774 generated tokens. **Including summaries: Village 30,320,151; main 425,646,431; exported 489,432,949** reported tokens. One interrupted Weather message (X02, event 119) had no usage. Missing is not measured zero.
+- **Attempts.** The archive contains 44 attempt records. Hosted runs account for 22 image-offload requests (Weather 8, Ceiba 12, Flying Boat 2) and the Weather idle timeout. Village has 16 transport errors, one server-stop error and the two context exceptions. Two interrupted attempts had empty streams. These are separate from tool results. No nonzero usage was found in the attempt stream usage entries. I didn’t add streamed copies of final usage a second time.
 
-Sequence numbers below are local to each full session UUID. A call number points to its request. [Calls](data/calls.csv) supplies result and job sequence numbers. These are reconstructed checks, not an independent play-through of every scene.
+## Project notes
+
+I use the same project codes in the tables, images and notes. Each event number refers to that project only. A tool number points to the request; [calls.csv](data/calls.csv) gives the corresponding result and job reference. These notes reconstruct the checks from the sessions. They aren’t a separate play-through of every scene.
 
 ### Pagoda — Roof construction
 
-`da35f455-40de-48eb-b352-fb531902b810` · `sky-temple.html` · goal 949 · 243 calls · 12 tool errors · 49 shell jobs · 31 image results
+`P01` · `sky-temple.html` · goal 949 · 243 calls · 12 tool errors · 49 shell jobs · 31 image results
 
 The earlier attempt stopped during dependency setup. Here, patch 125 targeted a file that did not exist yet. Command 169 built the HTML, then failed while checking a substring. Browser probes 636 and 641 assumed Node features the browser did not provide.
 
-At 964 the tester flagged the small huts, not the main pagoda. The agent rebuilt the roofs, saved detail views (1325; results 1331–1341) and exercised sound activation at 1350. The audio check is evidence of interaction, not roof geometry. Inspect subordinate buildings at the same zoom as the focal building.
+At 964 I flagged the small huts, not the main pagoda. The agent rebuilt the roofs, saved detail views (1325; results 1331–1341) and exercised sound activation at 1350. The audio check is evidence of interaction, not roof geometry. I’d check the smaller buildings at the same zoom as the pagoda.
 
 **Error mix:** `MCP_TOOL_ERROR` × 8, `FS_PATCH_MISMATCH` × 3, `FS_NOT_FOUND` × 1.
 
 ### Weather Island — Roofs and underside
 
-`66063c7f-ee2e-489a-944e-e5317edba537` · `island-weather.html` · goal 999 · 244 calls · 7 tool errors · 29 shell jobs · 41 image results
+`P02` · `island-weather.html` · goal 999 · 244 calls · 7 tool errors · 29 shell jobs · 41 image results
 
-Reads 43–64 included another project’s core, main and water code. The first shell launch at 190 ran into script policy. Console output at 241 pointed at Lifeguard Hut. A stream stalled for 300 seconds at 744; eight image-offload requests followed in this run.
+Reads 43–64 included another project’s core, main and water code. The first shell launch at 190 ran into script policy. Console output at 241 pointed at Lifeguard Hut. The model stream stalled at 744; eight image-offload requests followed in this run.
 
-At 1014 the tester flagged inverted roofs, transparent sides and underside, plus a jagged water boundary. Result 1317 shows a later island view. Call 1329 selected the page by URL and checked camera motion and the switch to manual control. That is stronger targeting, but an underside capture is still the relevant acceptance test.
+At 1014 I flagged inverted roofs, transparent sides and underside, plus a jagged water boundary. Result 1317 shows a later island view. Call 1329 selected the page by URL and checked camera motion and the switch to manual control. That is stronger targeting, but an underside capture is still the relevant acceptance test.
 
 **Error mix:** `MCP_TOOL_ERROR` × 2, `MCP_TIMEOUT` × 2, `FS_NOT_FOUND` × 1, `PATCH_SYNTAX` × 1, `FS_PATCH_MISMATCH` × 1.
 
 ### Ship Engine Room — Design revision, not a failed brief
 
-`744f36b1-4481-4b66-b958-1baee8b15588` · `ship-engine-room.html` · goal 764 · 165 calls · 7 tool errors · 20 shell jobs · 21 image results
+`P03` · `ship-engine-room.html` · goal 764 · 165 calls · 7 tool errors · 20 shell jobs · 21 image results
 
-Read shared source at 36–66. Edit 241 supplied unchanged text. Browser call 294 assumed require existed. At 678 a Python image comparison failed on an unavailable dependency. Retrying with a different interpreter at 690 produced an actual comparison: maximum channel difference 1, 79 nonzero pixels. The goal reviewer rejected its own response at 758; the retry at 763 led to completion at 764.
+The model read shared source at 36–66. Edit 241 supplied unchanged text. Browser call 294 assumed `require` existed. At 678 a Python image comparison failed on an unavailable dependency. Retrying with a different interpreter at 690 produced an actual comparison: maximum channel difference 1, 79 nonzero pixels. The automatic goal review failed at 758; the retry at 763 led to completion at 764.
 
-At 779 the tester asked for a more open model: remove the roof, window and ladder and equalise wall heights. The later images (882, 892) and state probes (876, 886) document the revision. Treat the change as an art-direction request. The earlier image comparison predates this revision.
+At 779 I asked for a more open model: remove the roof, window and ladder and equalise wall heights. The later images (882, 892) and state probes (876, 886) document the revision. I count that as a design change. The earlier image comparison predates this revision.
 
 **Error mix:** `MCP_TOOL_ERROR` × 4, `FS_EDIT_NOT_FOUND` × 1, `INVALID_ARGS` × 1, `AUTO_REVIEW_FAILED` × 1.
 
 ### Lifeguard Hut — Water leaking through the cut edge
 
-`a50b2961-221d-4ca5-9c8c-2c33e11183ab` · `lifeguard-hut.html` · goal 844 · 185 calls · 7 tool errors · 21 shell jobs · 32 image results
+`P04` · `lifeguard-hut.html` · goal 844 · 185 calls · 7 tool errors · 21 shell jobs · 32 image results
 
 Command 37 returned a directory listing before a substring error. Six patch errors followed, including mixed patch/edit fields at 342 and 389. The retries at 347 and 394 used two different tools and both returned cleanly.
 
-At 858 the tester reported protruding water and requested better physics. Patches 881 and 891 missed context. The numerical check at 996 found no GL error, a small reported seam mean, and the same sampled height at 0, 8 and 16 seconds. Useful evidence of periodic motion, not proof of convincing physics or no overlap at every angle.
+At 858 I reported protruding water and requested better physics. Patches 881 and 891 missed context. The numerical check at 996 found no GL error, a small reported seam mean, and the same height at three points in the animation. Useful evidence of periodic motion, not proof of convincing physics or no overlap at every angle.
 
 **Error mix:** `FS_PATCH_MISMATCH` × 4, `PATCH_SYNTAX` × 2, `MCP_TIMEOUT` × 1.
 
 ### Flying Boat Picnic — The first water repair did not settle it
 
-`70dcdf42-f536-4497-b35c-58aa872c6fa0` · `flying-boat-picnic.html` · goal 488 · 141 calls · 6 tool errors · 30 shell jobs · 28 image results
+`P05` · `flying-boat-picnic.html` · goal 488 · 141 calls · 6 tool errors · 30 shell jobs · 28 image results
 
 At 153 an exception pointed to Lifeguard Hut. A missing screenshot at 345 also broke a check. These should not be reported as defects in the flying boat.
 
-The first request (502) covered tree placement, water depth and flight height. At 683 the tester still saw a flat surface. At 685 a zero exit hid a missing helper file. Probe 727 later counted 240 top and 240 bottom wall points; 740 sampled three views and 755 exercised pause/orbit. Matching counts improve the case for constructed sides but do not verify every seam.
+My first request (502) covered tree placement, water depth and flight height. At 683 I still saw a flat surface. At 685 a zero exit hid a missing helper file. Probe 727 later counted 240 top and 240 bottom wall points; 740 sampled three views and 755 exercised pause/orbit. Matching counts improve the case for constructed sides but do not verify every seam.
 
 **Error mix:** `MCP_TOOL_ERROR` × 4, `FS_NOT_FOUND` × 1, `MCP_TIMEOUT` × 1.
 
 ### Clapwater Bastion — Flat sea seen from the side
 
-`63a26b32-e42c-4db0-8156-997beeec4723` · `clapwater-bastion.html` · goal 763 · 159 calls · 6 tool errors · 28 shell jobs · 22 image results
+`P06` · `clapwater-bastion.html` · goal 763 · 159 calls · 6 tool errors · 28 shell jobs · 22 image results
 
 The run read the shared build script (34) and core/style (64–65). A browser target disappeared at 413 and a replacement string did not match at 443.
 
-At 778 the tester described a top texture without sides. The response changed the water to a volume. The final rebuild (840) and probe (847) returned moving edge heights spanning −0.143 to 0.138 and a bed corner at −1.735. Captures 854–855 show the revised cutaway. This is a good example of measuring the part named in the feedback.
+At 778 I described a top texture without sides. The response changed the water to a volume. The final rebuild (840) and probe (847) returned moving edge heights spanning −0.143 to 0.138 and a bed corner at −1.735. Captures 854–855 show the revised cutaway. This is a good example of measuring the part named in the feedback.
 
 **Error mix:** `MCP_TOOL_ERROR` × 3, `MCP_TIMEOUT` × 2, `FS_EDIT_NOT_FOUND` × 1.
 
 ### Clover — Moving foliage at the boundary
 
-`7405ec4a-1a59-4d4f-ac69-f526f8f79c6e` · `clover-amphitheatre.html` · goal 783 · 151 calls · 12 tool errors · 34 shell jobs · 15 image results
+`P07` · `clover-amphitheatre.html` · goal 783 · 151 calls · 12 tool errors · 34 shell jobs · 15 image results
 
 Browser calls 257, 277 and 365 show lost context or invalid page state. Both malformed patches (333, 533) were followed by direct edits (338, 538).
 
-At 798 the tester identified clovers swaying through the side of the land. The response moved planting inward. Calls 845 and 855 used fresh browser contexts; results 851 and 861 record new views. Check the extremes of sway rather than judging a single pose.
+At 798 I identified clovers swaying through the side of the land. The response moved planting inward. Calls 845 and 855 used fresh browser contexts; results 851 and 861 record new views. I’d check the extremes of sway rather than judge a single pose.
 
 **Error mix:** `MCP_TOOL_ERROR` × 4, `MCP_TIMEOUT` × 4, `FS_PATCH_MISMATCH` × 2, `PATCH_SYNTAX` × 2.
 
 ### Rain Bells — Rain coverage and glare
 
-`68aac2a7-387f-478c-b950-c76c00fdb39f` · `rain-bells-of-the-hill-school.html` · goal 653 · 161 calls · 12 tool errors · 23 shell jobs · 20 image results
+`P08` · `rain-bells-of-the-hill-school.html` · goal 653 · 161 calls · 12 tool errors · 23 shell jobs · 20 image results
 
 The run read two existing build scripts (32–33). Call 166 hit navigation trouble; 378 lost a page. A malformed patch at 486 was followed by another patch at 491. The static inspection command at 623 exited 1 without useful output; that alone does not identify a scene bug.
 
-At 668 the tester wanted rain across the whole shot and less reflection. Calls 865 and 875 sampled rain intensity, spout, cup and wave state over time. These establish changing state. A fixed-camera comparison at heavy rain is needed to judge the apparent footprint.
+At 668 I wanted rain across the whole shot and less reflection. Calls 865 and 875 sampled rain intensity, spout, cup and wave state across the cycle. These establish changing state. A fixed-camera comparison at heavy rain is needed to judge the apparent footprint.
 
 **Error mix:** `MCP_TOOL_ERROR` × 6, `MCP_TIMEOUT` × 5, `PATCH_SYNTAX` × 1.
 
 ### Beach under the Glacier — Repeated shoreline regression
 
-`afeb4c92-1620-41ba-b0fa-baf37913a28a` · `beach-under-the-glacier.html` · goal 1343 · 355 calls · 20 tool errors · 96 shell jobs · 40 image results
+`P09` · `beach-under-the-glacier.html` · goal 1343 · 355 calls · 20 tool errors · 96 shell jobs · 40 image results
 
 This was the largest run by calls and message-token volume. Six shell failures were Node diagnostic scripts (529, 615, 627, 639, 685, 697), not six observed crashes of the scene. Thirteen browser timeouts had the specific MCP_TIMEOUT code.
 
-The tester reported missing water, a stepped glacier and spikes (1358), then persistent spikes (1660). At 1865 the fix was reported worse: exposed sand and distorted reflections. At 1973 the tester proposed extending the water under the shore. Calls 1976–1986 changed geometry and simulation; images 2004 and 2009 precede a final edit at 2013. The rebuild and runtime probe at 2018 and 2025 returned no page errors, but no later user approval confirms that the spikes disappeared.
+I reported missing water, a stepped glacier and spikes (1358), then persistent spikes (1660). At 1865 I said the change made it worse: it exposed sand and distorted reflections. At 1973 I proposed extending the water under the shore. Calls 1976–1986 changed geometry and simulation; images 2004 and 2009 precede a final edit at 2013. The rebuild and runtime probe at 2018 and 2025 returned no page errors, but I didn’t confirm that the spikes had disappeared.
 
 **Error mix:** `MCP_TIMEOUT` × 13, `MCP_TOOL_ERROR` × 6, `FS_PATCH_MISMATCH` × 1.
 
 ### Ceiba’s Blue Window — Underwater gaps after many checks
 
-`6592a962-563b-4d5a-a124-61411e384f36` · `ceibas-blue-window.html` · goal 1195 · 303 calls · 5 tool errors · 24 shell jobs · 53 image results
+`P10` · `ceibas-blue-window.html` · goal 1195 · 303 calls · 5 tool errors · 24 shell jobs · 53 image results
 
-This run read Weather Island modules (43–62), including the water file at 44. It recorded 12 requests to offload images. The present call at 1203 came after goal completion but before the first user revision.
+This run read Weather Island modules (43–62), including the water file at 44. It recorded 12 requests to offload images. The `present` call at 1203 came after goal completion but before my first revision request.
 
-At 1216 the tester reported separated surfaces and gaps. At 1474 the tester still saw holes and asked for removal of the underwater structure and a change in clarity. The later rebuild (1585) and wind/wave check (1592) showed a response to wind. That does not measure whether the geometry is watertight. The two issues need different tests.
+At 1216 I reported separated surfaces and gaps. At 1474 I still saw holes and asked for removal of the underwater structure and a change in clarity. The later rebuild (1585) and wind/wave check (1592) showed a response to wind. That does not measure whether the geometry is watertight. The two issues need different tests.
 
 **Error mix:** `MCP_TIMEOUT` × 3, `MCP_TOOL_ERROR` × 2.
 
 ### Chestnut — Root placement and mixed console evidence
 
-`cbaac466-cada-4118-a07a-d465c2b097ec` · `chestnut-switchbacks.html` · goal 811 · 171 calls · 10 tool errors · 29 shell jobs · 16 image results
+`P11` · `chestnut-switchbacks.html` · goal 811 · 171 calls · 10 tool errors · 29 shell jobs · 16 image results
 
-Reads 88–89 included existing main and core code. At 174 the console pointed to the Glacier file, and at 204 to Ceiba. Do not charge the console message count to Chestnut. Direct edits at 229 and 504 failed to find their targets.
+Reads 88–89 included existing main and core code. At 174 the console pointed to the Glacier file, and at 204 to Ceiba. I didn’t attribute those messages to Chestnut. Direct edits at 229 and 504 failed to find their targets.
 
-At 826 the tester saw roots that read as upside-down trees. Calls 908 and 918 used new contexts. The latter returned empty logs but a null state field. Images 914, 924 and 929 give better evidence of the placement change than that null field.
+At 826 I saw roots that read as upside-down trees. Calls 908 and 918 used new contexts. The latter returned empty logs but a null state field. Images 914, 924 and 929 give better evidence of the placement change than that null field.
 
 **Error mix:** `MCP_TIMEOUT` × 5, `MCP_TOOL_ERROR` × 3, `FS_EDIT_NOT_FOUND` × 2.
 
 ### Golden Hour Village — Local Maya case study
 
-`a2e30432-5172-4e80-84de-6a615dccd43e` · `golden-hour-village.html` · goal 478 · 264 calls · 10 tool errors · 2 shell jobs · 33 image results
+`P12` · `golden-hour-village.html` · goal 478 · 264 calls · 10 tool errors · 2 shell jobs · 33 image results
 
 The local model used the same workspace but a different brief and dependency policy. Tool calls 35–36 checked Three.js. The JavaScript fetch at 147 was rejected by the tool. The saved HTML uses an allowed Three.js CDN import map. It is a single file, not a fully offline build.
 
-The first goal closed at 478. Four user messages (493, 584, 848, 1137) covered three distinct instructions. See the local case study for the interruptions, the evolving brief, and the final route and collision checks.
+The first goal closed at 478. My four messages (493, 584, 848, 1137) covered three distinct instructions. See the [local case study](#golden-hour-village-on-local-maya-l) for the interruptions, the evolving brief, and the final route and collision checks.
 
 **Error mix:** `MCP_TOOL_ERROR` × 7, `MCP_TIMEOUT` × 2, `WEB_UNSUPPORTED_CONTENT_TYPE` × 1.
 
-## Interrupted attempts and test administration
+## What I left out
 
-- **Pagoda, ed47.** An early HTML attempt (51) preceded permission to download Three.js (56). Web download and content-type problems followed (58, 65); the library file was empty at the later check. The turn was aborted, then the goal was paused and cleared. It is not a separate successful project.
-- **Weather Island, 23aa.** This second local session read existing modules (39–80), rebuilt a 787,247-byte HTML file (86), and started checking it. It was aborted and paused. It inherited the existing Weather build, so it cannot serve as a local generation benchmark. The hosted Weather attempt and this later local session shared a folder.
-- **Croft.** A preliminary session (8671) stopped after six discovery calls. The tester then accidentally submitted the same goal twice (10fc, ef75). Both finished. All three used the [same objective](briefs/croft.txt). Kept for accounting only.
+- **Pagoda, X01.** An early HTML attempt (51) preceded permission to download Three.js (56). Web download and content-type problems followed (58, 65); the library file was empty at the later check. The turn was aborted, then the goal was paused and cleared. It is not a separate successful project.
+- **Weather Island, X02.** This local attempt read existing modules (39–80), rebuilt a 787,247-byte HTML file (86), and started checking it. It was aborted and paused. It inherited the existing Weather build, so it cannot serve as a local generation benchmark. The hosted Weather attempt and this later local session shared a folder.
+- **Croft, X03–X05.** The first attempt stopped after six discovery calls. I accidentally sent the [same brief](briefs/croft.txt) to two more sessions. Both finished. I kept the three records for the inventory only.
 
-## Environment, scope and integrity
+## How I checked the records
 
-The Windows PC ran DeepSeek Harness and browser tools. The inventory captured during the audit was Windows 11 Pro 25H2 build 26200.10248, MACHINIST X99 PR9, Xeon E5-2650 v4 (12 cores, 24 threads), 2 × 16 GiB DDR4-2400, 512 GB NVMe, GTX 1060 6 GB (6,144 MiB; driver 582.78). Installed tools: Harness 0.4.0-alpha.2, PowerShell 7.7.1, Python 3.12.10, system Node 24.16.0, Harness Node 24.22.3, Playwright Chromium 159.0.8154.6, OpenSSH for Windows 9.5p2. This is an inventory, not a version history. Local inference ran on a separate Maya server. Hosted hardware is not established by these logs.
+I used a Windows 11 Pro PC with a Xeon E5-2650 v4, 32 GiB of memory and a GTX 1060 with 6 GB of video memory for Harness and the browser. The software inventory included DeepSeek Harness 0.4.0-alpha.2, PowerShell 7.7.1, Python 3.12.10, Node 24.16.0, the Harness Node runtime 24.22.3 and Playwright Chromium 159. I ran local inference on a separate Maya server. The logs don’t identify the hosted hardware.
 
-All 17 headers were v4, standard preset, in the same working directory. All 14 completed runs recorded `danger-full-access`. Weather, Ship and Lifeguard switched approval policy from `never` to `ask`. The workspace name does not certify data redaction. One route label was used for hosted replies. There is no separate OpenRouter comparison here.
+All 17 sessions used the v4 log format, the standard preset and the same working directory. All 14 completed sessions recorded `danger-full-access`. Weather Island, Ship Engine Room and Lifeguard Hut switched the approval policy from `never` to `ask`. Some runs overlapped. Those conditions matter when interpreting permission requests and browser errors.
 
-The snapshot contains 16,364 JSONL rows including headers, 44,049,358 decompressed bytes, 2,880 assistant messages, 1,711 recorded reasoning blocks, 2,956 issued calls, 442 shell jobs and 407 distinct referenced images. The private export includes the original compressed streams and decoded records. This analysis does not infer anything the logger did not store. The repository contains only selected browser views, original project objectives and derived data, not the private conversations or raw reasoning.
+### Source coverage
 
-**Validation exception:** the standard verifier stopped on the Village result pairing. The original log has 2,958 result rows for 2,956 calls. At 865 and 867, compaction explicitly shadowed results 502 and 522. Rows 866 and 868 reused the call IDs from reads 501 and 521. The audit preserved all rows, counted the first result per call, and verified the two shadow links separately. A second pass checked header IDs, continuous event sequences, JSON arguments, one original result for each issued call, job IDs and settlement, and SHA-256 digests. No unmatched original calls remained. The standard checker itself was not changed or marked as passed.
+I checked the hashes of all 17 decoded logs against the [archive manifest](data/archive.csv) and all 14 completed HTML snapshots against the [file inventory](data/artifacts.csv). The logs contain 16,364 rows including headers, 44,049,358 decompressed bytes, 2,880 assistant messages, 1,711 recorded reasoning blocks, 2,956 issued calls, 442 shell jobs and 407 distinct referenced images. The project figures above use only the 12 included sessions.
 
-**Reproduction.** Join on session key and sequence, never on sequence alone. The project index maps keys to UUIDs. `early-reads.csv` counts successful `read` calls before the first `write`, `edit` or `apply_patch` call, not every possible input. For overlap, split the second script into lines, discard trimmed lines shorter than 28 characters and lines starting with `//`, `/*` or `*`, collapse whitespace and compare case-sensitively. Count distinct exact matches and the longest continuous block in filtered order with automatic junk filtering off. Code similarities reflect common libraries, instructions and patterns as well as possible reuse. They do not identify intent.
+I kept the complete source logs private. The shared tables use project codes instead of original session identifiers. They contain counts and event references, not the conversations, model reasoning, tool arguments or raw results. I included the original project briefs and selected browser views so the reader can compare what I asked for with what I got.
+
+### Why the result count is higher than the call count
+
+The standard checker stopped at the village session. Across the archive I had 2,958 tool results for 2,956 calls. The extra two were copies after Harness summarised the conversation. Village events 865 and 867 explicitly referred back to results 502 and 522. Events 866 and 868 reused the call IDs from reads 501 and 521.
+
+I preserved the events, verified the two links and counted only the first result for each issued call. A separate pass checked the headers, event sequence, JSON arguments, original result for each call, job settlement and file hashes. Every original call had a matching result. I haven’t treated the original checker as having passed.
+
+### How I checked source overlap
+
+I counted successful `read` calls before the first `write`, `edit` or `apply_patch` as [early reads](data/early-reads.csv). This misses files read through other tools. For each pair of projects, I compared the second script in each HTML snapshot, separate from the shared library. I removed lines shorter than 28 characters after trimming, skipped lines starting with `//`, `/*` or `*`, collapsed whitespace and kept case intact. I counted distinct exact matches and the longest continuous block in filtered order, with automatic junk filtering off. Shared lines can come from common instructions or routines. They can’t establish intent.
+
+[Data guide and counting rules](DATA.md) · [All project briefs](briefs/) · [Derived tables](data/)
+
+## What I would change in my next test
+
+I’d keep the first delivery and give the model a short inspection list before I gave it my own feedback. For a cutaway, I’d ask for a low orbit and a view from underneath. For water, I’d keep the camera fixed on the join and watch a full wave cycle. For a walking route, I’d ask for the height of the deck under the walker and the clearance from the nearest obstacle.
+
+That last check is why the village stands out for me. I liked the look of it, but the useful part of the exchange was getting from “someone walks through the bridge” to two numbers I could compare. I’d trust HY4.1 Flash to build the next scene. I’d still move the camera myself before I called it finished.
