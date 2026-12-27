@@ -14,11 +14,11 @@ I got some really good results by talking through what looked wrong, pointing to
 
 ## What I counted
 
-I used only the new **HY4.1 Flash (sanitised)** workspace in DeepSeek Harness (DSH). I left out all eight Blender sessions. That left 17 browser sessions from 25 workspace entries. I matched the original `/goal` text across those 17 sessions and found 13 distinct briefs.
+I used a fresh DeepSeek Harness (DSH) workspace for this batch. “Sanitised” was my folder label, not a different version of HY4.1 Flash. I left out all eight Blender sessions. That left 17 browser sessions from 25 workspace entries. I matched the original `/goal` text across those 17 sessions and found 13 distinct briefs.
 
 I made a mistake with Croft. I sent the same goal to two sessions. Both finished, so I excluded both rather than pick whichever looked better. I also kept three interrupted starts out of the project results. I could account for all 14 completed sessions and their 14 distinct HTML files, but only **12 projects** belong in this review. The [excluded sessions](#what-i-left-out) remain in the data so the totals can be checked.
 
-I ran 11 projects through the hosted model and one through the Maya engine on my own hardware. They had different briefs. I didn’t run the same scene under controlled conditions at different precisions, so I can describe the local result but can’t put a number on quality lost to quantisation.
+For the 11 hosted projects, Harness recorded the model ID `hy4-flash-dev-1215` in the [session inventory](data/sessions.csv). I ran Golden Hour Village locally with Maya-L. They had different briefs. I didn’t run the same scene under controlled conditions at different precisions, so I can describe the local result but can’t put a number on quality lost to quantisation.
 
 I treated three things separately:
 
@@ -47,6 +47,8 @@ I split the work at the end of the first turn. That first turn could already con
 | [Chestnut](briefs/chestnut-switchbacks.txt) | P11 | 151 | 20 | 10 | 11 | 1 | 114,067 |
 | [Golden Hour Village](briefs/golden-hour-village.txt) | P12 | 93 | 171 | 10 | 11 | 4 | 171,366 |
 | **All projects** | | **1,862** | **680** | **114** | **236** | **20** | **1,761,186** |
+
+*Why the image counts differ:* I counted **236** tool images before goal completion in this table. The [project notes](#project-notes) cover **352** tool images across all turns, including those 236. For example, Clapwater had 17 before completion and 22 overall. Neither count includes the 21 images I attached. Both columns are in [revisions.csv](data/revisions.csv).
 
 ![Stacked bar chart of first and later tool calls for each build](figures/turn-calls.png)
 
@@ -96,13 +98,13 @@ I thought the local quantised model held up really well on this one. The warm li
 
 ### What I ran
 
-I checked which pack actually served the requests. DSH switched from the hosted selection to `maya` before the first request. All 250 assistant messages in this session used `maya / hy4.1-flash`. The [engine records](data/maya.csv) identify **Hy4.1-Flash-Maya-L** on both sides of a restart, with two GPUs and a 262,144-token context window.
+I checked which pack actually served the requests. DSH switched from the hosted selection to `maya` before the first request. All 250 assistant messages in this session used `maya / hy4.1-flash`. The [matched request rows](data/maya.csv) identify **Hy4.1-Flash-Maya-L** on both sides of a restart. The private engine startup log showed two GPUs and a 262,144-token context window.
 
-I matched each of those 250 messages to a separate engine entry in order: 104 before the restart and 146 after. The prompt length, reused input, fresh input and generated count matched. Two additional summary requests matched too. The first prompt used 16,652 input tokens with no reuse and generated 73 tokens. I’m using the pack name from those records. I didn’t inspect the weights independently.
+I matched each of those 250 messages to a separate engine entry in order: 104 before the restart and 146 after. The prompt length, reused input, fresh input and generated count matched. I recorded the two additional summary requests separately in [compactions.csv](data/compactions.csv). They are not part of the 250. The first prompt used 16,652 input tokens with no reuse and generated 73 tokens. I’m using the pack name from those records. I didn’t inspect the weights independently.
 
 ### Getting people across the bridge
 
-The first turn used 93 calls. The lighting and reflections were already there, but the river was too short, the church sat too low and some objects floated. A person walked through the bridge. That last issue gave me a much more useful test than asking whether the village looked finished.
+The first turn used 93 calls. The lighting and reflections were already there, but the river was too short, the church sat too low and some objects floated. I’d asked for villagers and a lake or river, not a bridge. The model added one, and a person walked through it. That last issue gave me a much more useful test than asking whether the village looked finished.
 
 - **Events 493 and 584.** I sent the same detailed correction twice. The server stopped during the first correction turn. Two more turns ended in connection refusal. The 16 transport failures in the log weren’t 16 more instructions from me.
 - **Event 848.** I wanted the paths to stop at the outer paved ring instead of running into the well. I also pointed out a house overlapping the church, a path going into the wheat and the shape of the river. The overhead and extended-river views at 1020 and 1111 show the response. Pedestrians still clipped through objects.
@@ -124,7 +126,7 @@ Those were samples from the build’s own checks, not proof that every route was
 
 Zero means no recorded assistant usage in that turn. The table excludes separate summaries. [All turn records](data/turns.csv)
 
-The village was the only project where later turns used more tools than the first: **171 of 264 calls (64.8%)**. They accounted for 70.2% of its assistant-message token volume. Some of that was recovery from the restart. I wouldn’t use those figures to argue that quantisation caused the extra work.
+The village was the only project where later turns used more tools than the first: **171 of 264 calls (64.8%)**. They accounted for 70.2% of its recorded request volume, excluding summaries. Some of that was recovery from the restart. I wouldn’t use those figures to argue that quantisation caused the extra work.
 
 My takeaway is that I could get a really good result out of this local model if I gave it enough detail and didn’t expect a perfect first go. Asking for the paths to end at the edge of the paved ring gave it a boundary it could implement. A general request to improve the village wouldn’t have told it which part I cared about.
 
@@ -166,10 +168,10 @@ I saw useful persistence too. Ship changed Python runtime when an image comparis
 
 ## What the model reused
 
-**I found no explicit tool command to open, import or copy a competing model’s workspace, including Kimi, in this batch.** I did find substantial reuse *inside* my test workspace. Those findings can both be true. I could inspect the recorded calls, not every file the operating system opened. I checked names and parent paths in normalised arguments, including shell and browser code. Dynamically constructed paths cannot be ruled out.
+I kept builds from other vendors’ models in separate workspaces. I checked whether HY4.1 Flash had opened one of those builds instead of starting its own. **I found no explicit command to read, import or copy a project from those other workspaces.** I did find reuse inside this one. I could inspect the recorded calls, not every file the operating system opened. I checked names and parent paths in normalised arguments, including shell and browser code. Dynamically constructed paths cannot be ruled out.
 
 1. **Shared starting files.** Ten of the 11 hosted runs read `build.ps1` before the first recorded write/edit/patch. Eight also read existing source files. Weather Island read core and water code at 48–64. Ceiba later read Weather Island’s own water module at 44. A shell could also write files, so this is a defined indicator, not a complete reconstruction of the filesystem.
-2. **Shared code in saved outputs.** The 11 hosted HTML files have a byte-identical 669,657-byte first script containing the Three.js licence. That library is not evidence of solution copying. Comparing the second scripts separately, Weather Island and Ceiba shared 163 distinct filtered lines, with a longest continuous match of 14 filtered lines beginning in camera projection. That supports common scaffolding, not a wholesale copy. See [overlap.csv](data/overlap.csv) and the method below.
+2. **Shared code in saved outputs.** The 11 hosted HTML files have a byte-identical 669,657-byte first script containing the Three.js licence. That library is not evidence of solution copying. I compared the second scripts across all [66 pairs](data/overlap.csv). **Pagoda and Weather Island** shared the most distinct lines after filtering: 209. Their longest continuous match was 10 lines. **Weather Island and Ceiba** shared 163 distinct lines but had the longest continuous match: 14 lines, starting in the camera projection code. The first measure counts matches anywhere; the second looks for them in the same order without gaps. I see evidence of common setup code, not enough to claim that one whole scene was copied.
 3. **Shared browser.** Flying Boat 153 and Weather Island 241 showed Lifeguard stack traces. Chestnut 174 pointed at Glacier and 204 at Ceiba. An exception in another tab is not evidence that the current project threw it, or that its code was copied. Later checks often targeted pages by URL or opened new contexts. Separate browser profiles would make this much easier to audit.
 4. **Literal folder rule.** The briefs prohibited looking outside the workspace. Seven hosted sessions successfully read images in the Harness browser-output directory outside it. Ship 690 also used an external Python runtime. These are not competing project builds, but the literal file boundary was not airtight. Calling the workspace “sanitised” didn’t isolate the files or the browser.
 
@@ -188,7 +190,7 @@ The 12 builds generated **1,761,186 output tokens** in their recorded assistant 
 | Fresh input | 3,583,276 | 3,102,729 | 46.4% |
 | Cache reads | 255,591,532 | 161,238,271 | 38.7% |
 | Output | 1,391,388 | 369,798 | 21.0% |
-| Message tokens | 260,566,196 | 164,710,798 | 38.7% |
+| Request volume, including cache reads | 260,566,196 | 164,710,798 | 38.7% |
 
 The later turns accounted for **21.0% of output but 46.4% of fresh input**. A short message about a broken bridge can send the agent back to the source code, the browser and the image tools. The words I typed are only part of what it reads. The effect was still visible without the local run: the hosted revisions accounted for 17.7% of hosted output and 43.1% of fresh input.
 
@@ -298,7 +300,7 @@ At 668 I wanted rain across the whole shot and less reflection. Calls 865 and 87
 
 `P09` · `beach-under-the-glacier.html` · goal 1343 · 355 calls · 20 tool errors · 96 shell jobs · 40 image results
 
-This was the largest run by calls and message-token volume. Six shell failures were Node diagnostic scripts (529, 615, 627, 639, 685, 697), not six observed crashes of the scene. Thirteen browser timeouts had the specific MCP_TIMEOUT code.
+This was the largest run by calls and request volume. Six shell failures were Node diagnostic scripts (529, 615, 627, 639, 685, 697), not six observed crashes of the scene. Thirteen browser timeouts had the specific MCP_TIMEOUT code.
 
 I reported missing water, a stepped glacier and spikes (1358), then persistent spikes (1660). At 1865 I said the change made it worse: it exposed sand and distorted reflections. At 1973 I proposed extending the water under the shore. Calls 1976–1986 changed geometry and simulation; images 2004 and 2009 precede a final edit at 2013. The rebuild and runtime probe at 2018 and 2025 returned no page errors, but I didn’t confirm that the spikes had disappeared.
 
@@ -345,6 +347,12 @@ The first goal closed at 478. My four messages (493, 584, 848, 1137) covered thr
 I used a Windows 11 Pro PC with a Xeon E5-2650 v4, 32 GiB of memory and a GTX 1060 with 6 GB of video memory for Harness and the browser. The software inventory included DeepSeek Harness 0.4.0-alpha.2, PowerShell 7.7.1, Python 3.12.10, Node 24.16.0, the Harness Node runtime 24.22.3 and Playwright Chromium 159. I ran local inference on a separate Maya server. The logs don’t identify the hosted hardware.
 
 All 17 sessions used the v4 log format, the standard preset and the same working directory. All 14 completed sessions recorded `danger-full-access`. Weather Island, Ship Engine Room and Lifeguard Hut switched the approval policy from `never` to `ask`. Some runs overlapped. Those conditions matter when interpreting permission requests and browser errors.
+
+### What readers can check
+
+The [data guide](DATA.md) explains how to reproduce the counts. I included the patch sizes, a flag for mixed editing fields, a flag for reads from the browser’s image folder and the byte length of each first script. Those fields let readers check my totals without publishing private paths, source files or full tool arguments.
+
+The tables don’t establish the hardware inventory, GPU count, context limit, permission presets or which runs overlapped. Those details come from my private environment inventory and logs. The event references show where checks ran. They don’t expose the raw result text, so observations such as the walker’s height are my account of those checks.
 
 ### Source coverage
 
