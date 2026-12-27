@@ -1,0 +1,5 @@
+session.v4.jsonl*
+attachments/
+*.zstd
+.env*
+private/
