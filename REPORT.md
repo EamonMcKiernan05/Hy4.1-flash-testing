@@ -1,6 +1,6 @@
-# HY4.1 Flash in DeepSeek Harness: what I found when I moved the camera
+# Hy4.1 flash in DeepSeek Harness: what I found when I moved the camera
 
-The sea around Clapwater Bastion looked fine from above. I dropped the camera to the side and I could see straight through the gap between the waves and the seabed. HY4.1 Flash had built the surface of the sea and left the sides out. Its tools had already returned 17 images, and DeepSeek Harness had marked the goal complete.
+The sea around Clapwater Bastion looked fine from above. I dropped the camera to the side and I could see straight through the gap between the waves and the seabed. Hy4.1 flash had built the surface of the sea and left the sides out. Its tools had already returned 17 images, and DeepSeek Harness had marked the goal complete.
 
 That gap is the thing I kept running into across **12 interactive browser scenes**. The model could build a detailed scene, open it in a browser and run quite specific checks. What it often missed was the question I actually needed the check to answer. Does the water join the land? Can a person walk across the bridge? Do the leaves stay inside the model when the wind picks up?
 
@@ -14,11 +14,11 @@ I got some really good results by talking through what looked wrong, pointing at
 
 ## What I counted
 
-I used a fresh DeepSeek Harness (DSH) workspace for this batch. “Sanitised” was my folder label, not a different version of HY4.1 Flash. I left out all eight Blender sessions. That left 17 browser sessions from 25 workspace entries. I matched the original `/goal` text across those 17 sessions and found 13 distinct briefs.
+I used a fresh DeepSeek Harness (DSH) workspace for this batch. “Sanitised” was my folder label, not a different version of Hy4.1 flash. I left out all eight Blender sessions. That left 17 browser sessions from 25 workspace entries. I matched the original `/goal` text across those 17 sessions and found 13 distinct briefs.
 
 I made a mistake with Croft. I sent the same goal to two sessions. Both finished, so I excluded both rather than pick whichever looked better. I also kept three interrupted starts out of the project results. I could account for all 14 completed sessions and their 14 distinct HTML files, but only **12 projects** belong in this review. The [excluded sessions](#what-i-left-out) stay in the data so the totals can be checked.
 
-For the 11 hosted projects, Harness recorded the model ID `hy4-flash-dev-1215` in the [session inventory](data/sessions.csv). I ran Golden Hour Village locally with Maya-L. They had different briefs. I didn’t run the same scene under controlled conditions at different precisions, so I can describe the local result but I can’t put a number on quality lost to quantisation.
+For the 11 hosted projects, Harness recorded the model as `Hy4.1 flash` in the [session inventory](data/sessions.csv). I ran Golden Hour Village locally with Maya-L. They had different briefs. I didn’t run the same scene under controlled conditions at different precisions, so I can describe the local result but I can’t put a number on quality lost to quantisation.
 
 I treated three things separately:
 
@@ -100,7 +100,7 @@ I thought the local quantised model held up really well on this one. The warm li
 
 ### What I ran
 
-I checked which pack actually served the requests. DSH switched from the hosted selection to `maya` before the first request. All 250 assistant messages in this session used `maya / hy4.1-flash`. The [matched request rows](data/maya.csv) identify **Hy4.1-Flash-Maya-L** on both sides of a restart. The private engine startup log showed two GPUs and a 262,144-token context window.
+I checked which pack actually served the requests. DSH switched from the hosted selection to `maya` before the first request. All 250 assistant messages in this session used `maya / Hy4.1 flash`. The [matched request rows](data/maya.csv) identify **Hy4.1 flash** on both sides of a restart. The private engine startup log showed two GPUs and a 262,144-token context window.
 
 I matched each of those 250 messages to a separate engine entry in order: 104 before the restart and 146 after. The prompt length, reused input, fresh input and generated count matched. I recorded the two additional summary requests separately in [compactions.csv](data/compactions.csv). They are not part of the 250. The first prompt used 16,652 input tokens with no reuse and generated 73 tokens. I’m using the pack name from those records. I didn’t inspect the weights independently.
 
@@ -170,7 +170,7 @@ I saw useful persistence too. Ship changed Python runtime when an image comparis
 
 ## What the model reused
 
-I kept builds from other vendors’ models in separate workspaces. I checked whether HY4.1 Flash had opened one of those builds instead of starting its own. **I found no explicit command to read, import or copy a project from those other workspaces.** I did find reuse inside this one. I could inspect the recorded calls, not every file the operating system opened. I checked names and parent paths in normalised arguments, including shell and browser code. Dynamically constructed paths cannot be ruled out.
+I kept builds from other vendors’ models in separate workspaces. I checked whether Hy4.1 flash had opened one of those builds instead of starting its own. **I found no explicit command to read, import or copy a project from those other workspaces.** I did find reuse inside this one. I could inspect the recorded calls, not every file the operating system opened. I checked names and parent paths in normalised arguments, including shell and browser code. Dynamically constructed paths cannot be ruled out.
 
 1. **Shared starting files.** Ten of the 11 hosted runs read `build.ps1` before the first recorded write/edit/patch. Eight also read existing source files. Weather Island read core and water code at 48–64. Ceiba later read Weather Island’s own water module at 44. A shell could also write files, so this is a defined indicator, not a complete reconstruction of the filesystem.
 2. **Shared code in saved outputs.** The 11 hosted HTML files have a byte-identical 669,657-byte first script containing the Three.js licence. That library is not evidence of solution copying. I compared the second scripts across all [66 pairs](data/overlap.csv). **Pagoda and Weather Island** shared the most distinct lines after filtering: 209. Their longest continuous match was 10 lines. **Weather Island and Ceiba** shared 163 distinct lines but had the longest continuous match: 14 lines, starting in the camera projection code. The first measure counts matches anywhere; the second looks for them in the same order without gaps. I see evidence of common setup code, not enough to claim that one whole scene was copied.
@@ -378,4 +378,4 @@ I counted successful `read` calls before the first `write`, `edit` or `apply_pat
 
 I’d keep the first delivery and give the model a short inspection list before I gave it my own feedback. For a cutaway, I’d ask for a low orbit and a view from underneath. For water, I’d keep the camera fixed on the join and watch a full wave cycle. For a walking route, I’d ask for the height of the deck under the walker and the clearance from the nearest obstacle.
 
-That last check is why the village stands out for me. I liked the look of it, but the useful part of the exchange was getting from “someone walks through the bridge” to two numbers I could compare. I’d trust HY4.1 Flash to build the next scene. I’d still move the camera myself before I called it finished.
+That last check is why the village stands out for me. I liked the look of it, but the useful part of the exchange was getting from “someone walks through the bridge” to two numbers I could compare. I’d trust Hy4.1 flash to build the next scene. I’d still move the camera myself before I called it finished.

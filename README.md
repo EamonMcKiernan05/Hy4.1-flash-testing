@@ -1,6 +1,6 @@
-# HY4.1 Flash in DeepSeek Harness
+# Hy4.1 flash in DeepSeek Harness
 
-I asked HY4.1 Flash to build interactive 3D scenes in the browser. I wanted to see how much it caught on its own, what I still had to point out, and how it checked its fixes.
+I asked Hy4.1 flash to build interactive 3D scenes in the browser. I wanted to see how much it caught on its own, what I still had to point out, and how it checked its fixes.
 
 **[Read my full technical review](REPORT.md)** · [Local Golden Hour Village](REPORT.md#golden-hour-village-on-local-maya-l) · [Project notes](REPORT.md#project-notes) · [Data guide](DATA.md)
 

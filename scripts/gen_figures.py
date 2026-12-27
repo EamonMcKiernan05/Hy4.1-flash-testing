@@ -19,12 +19,12 @@ DATA = ROOT / "data"
 FIGURES = ROOT / "figures"
 SRC = FIGURES / "src"
 CIRCUIT = Path(__file__).resolve().parent / "circuit"
-WORK = Path("/tmp/hy41-figures")
+WORK = Path("/tmp/figure-render")
 MAX_BYTES = 1_000_000
 
 FONT_DIR = Path("/usr/share/fonts/truetype/macos")
 CHROME = "/usr/bin/google-chrome-stable"
-CHROME_PROFILE = "/tmp/hy41-chrome-profile"
+CHROME_PROFILE = "/tmp/figure-chrome-profile"
 
 # Style tokens from the Maya-L charcoal-and-gold graphic.
 BG = "#13110d"
@@ -218,7 +218,7 @@ h1{{font-size:42px}}
 '''
     body = f'''<div class="wrap">
 <h1>How many tool calls did each build need?</h1>
-<div class="sub">I counted each check, change and retry in the turn when the model requested it.</div>
+<div class="sub">Hy4.1 flash · I counted each check, change and retry in the turn when the model requested it.</div>
 <div class="legend">
   <span><i class="swatch first"></i>First turn</span>
   <span><i class="swatch later"></i>Later turns</span>
@@ -266,7 +266,7 @@ def build_scenes() -> None:
         cards.append(card(src, sessions[key], f"{key} · {seq}"))
     css = sheet_css(3, 292)
     body = f'''<div class="wrap">
-<h1>HY4.1 Flash · Twelve browser scenes</h1>
+<h1>Hy4.1 flash · Twelve browser scenes</h1>
 <div class="sub">11 hosted builds + Golden Hour Village on local Maya-L · Selected tool captures</div>
 <div class="grid">{''.join(cards)}</div>
 <div class="foot">Each code and number identifies the source event in figures.csv. These are working views, not a scorecard.</div>
@@ -289,7 +289,7 @@ def build_water() -> None:
     css += ".label{font-size:20px}.code{font-size:17px}"
     body = f'''<div class="wrap">
 <h1>Water at the edge · Two different problems</h1>
-<div class="sub">Clapwater Bastion and Beach under the Glacier · Selected tool captures</div>
+<div class="sub">Hy4.1 flash · Clapwater Bastion and Beach under the Glacier · Selected tool captures</div>
 <div class="grid">{''.join(cards)}</div>
 <div class="foot">Top: look along the right edge of the base. Bottom: look at the dark bands below the ice. Actual tool captures; the waves are at different points in their cycle.</div>
 </div>'''
@@ -313,7 +313,7 @@ def build_village() -> None:
     css += ".label{font-size:20px}.code{font-size:17px}"
     body = f'''<div class="wrap">
 <h1>Golden Hour Village · Local Maya-L</h1>
-<div class="sub">Read left to right, then down · Camera angles differ between captures</div>
+<div class="sub">Hy4.1 flash · Read left to right, then down · Camera angles differ between captures</div>
 <div class="grid">{''.join(cards)}</div>
 <div class="foot">The first two views are from the initial turn. The others show the revised river, plaza and bridge.</div>
 </div>'''
@@ -335,7 +335,7 @@ h1{{font-size:34px}}
   <h1>Golden Hour Village · Local Maya-L</h1>
   <span class="pill">P12 · 1111</span>
 </div>
-<div class="sub">Revised river route · selected tool capture</div>
+<div class="sub">Hy4.1 flash · Revised river route · selected tool capture</div>
 <div class="frame"><img src="{file_url(src)}" alt=""></div>
 <div class="foot">Same P12 capture at event 1111. The scene is framed, not regenerated.</div>
 </div>'''
