@@ -1,0 +1,3 @@
+briefs/*.txt -text whitespace=-trailing-space
+*.csv text eol=lf
+*.md text eol=lf

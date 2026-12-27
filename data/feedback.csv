@@ -1,0 +1,21 @@
+key,seq,utc,images,text_characters,note
+da35,964,2026-12-26T19:51:07.927Z,1,53,Broken smaller hut roofs
+6606,1014,2026-12-26T20:13:16.969Z,1,1253,"Roof orientation, transparent underside, jagged water and depth"
+744f,779,2026-12-26T19:52:59.470Z,1,134,"Remove top, window and ladder; align wall heights"
+a50b,858,2026-12-26T19:55:13.156Z,2,178,Overlapping water edge and more realistic motion
+70dc,502,2026-12-26T19:57:33.441Z,1,172,"Overhanging trees, water continuity and plane height"
+70dc,683,2026-12-26T20:15:01.331Z,1,432,Still a flat water surface
+63a2,778,2026-12-26T22:07:00.932Z,0,445,Missing water sides
+7405,798,2026-12-26T22:02:32.354Z,1,143,Clover sways through land edge
+68aa,668,2026-12-26T22:35:01.006Z,1,663,Wider rain footprint and less reflection
+afeb,1358,2026-12-26T22:21:26.703Z,1,1039,"Missing water, stepped glacier, shoreline spikes"
+afeb,1660,2026-12-26T22:43:46.425Z,6,298,Spikes persist near sand
+afeb,1865,2026-12-26T23:05:47.913Z,2,371,Reported regression: exposed sand and reflection distortion
+afeb,1973,2026-12-26T23:19:50.855Z,0,705,Spikes persist; extend plane under bank
+6592,1216,2026-12-26T22:11:37.988Z,1,543,Gaps between top and side surfaces
+6592,1474,2026-12-26T22:39:24.651Z,1,361,Underwater holes; adjust transparency and ripple
+cbaa,826,2026-12-26T22:09:05.221Z,1,721,Protruding roots
+a2e3,493,2026-12-26T22:26:11.333Z,0,2056,"Terrain, river extent, lamps, church and bridge crossing"
+a2e3,584,2026-12-26T22:44:38.671Z,0,2056,Identical resubmission following server stop
+a2e3,848,2026-12-26T23:11:30.922Z,0,1223,"Plaza boundary, church overlap, field path, trees and water"
+a2e3,1137,2026-12-26T23:38:05.412Z,0,909,"Collision paths, edge paths, trees and wider wheat field"
